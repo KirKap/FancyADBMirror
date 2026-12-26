@@ -15,6 +15,24 @@ Windows-приложение для показа и управления экр�
 - **Зависимости:** ADB (`adb.exe`) и scrcpy (`scrcpy.exe`) — отдельные сторонние программы, в комплект не входят. Если их нет, нажмите «Установить автоматически» в настройках (или в главном окне): после подтверждения приложение скачает официальные platform-tools с dl.google.com и scrcpy Windows x64 из официального релиза Genymobile/scrcpy на GitHub в `%LOCALAPPDATA%\FancyADBMirror\tools` (нужен интернет; без прав администратора; системный `PATH` не меняется). Вручную инструменты можно положить рядом с exe (`tools\`, `platform-tools\`, `scrcpy\`), указать в настройках или добавить в `PATH`.
 - **Локальная сборка релиза:** `pwsh -NoProfile -File packaging\build-release.ps1` — пересоберёт `packaging\dist\FancyADBMirror-1.0.0-win-x64-portable.zip` и автоматически обновит в локальной папке `release\` (в репозиторий не входит) только управляемые файлы (`FancyADBMirror.exe`, `README.txt`, `BUILD-INFO.txt`, `THIRD-PARTY-NOTICES.txt`). Пользовательские файлы в `release\` (`data\settings.json`, `data\`, `tools\`, `adb.exe`, `scrcpy.exe` и любые другие) сохраняются. Проверка: `pwsh -NoProfile -File packaging\verify-release.ps1`.
 
+## Видео
+
+https://github.com/user-attachments/assets/62feae21-0aab-4f7d-a5d4-9d16d9222a72
+
+Исходник ролика: [media/FancyADBMirror.mp4](media/FancyADBMirror.mp4) — 02:06, 1920 × 1080, 60 FPS CFR, без звука, 7 053 845 байт.
+
+## Скриншоты
+
+| Главное окно: телефон подключён (RU, светлая) | Главное окно: только просмотр (EN, тёмная) |
+| --- | --- |
+| ![Главное окно: телефон подключён по Wi‑Fi, русский язык, светлая тема](docs/screenshots/main-console-card-light-ru.png) | ![Главное окно: телефон подключён по Wi‑Fi, английский язык, тёмная тема, режим «Только просмотр»](docs/screenshots/main-console-card-dark-en.png) |
+| **Командная строка Android: история и сохранённые команды** | **Подключение по Wi‑Fi: сопряжение по коду** |
+| ![Командная строка Android: вывод команд, история и сохранённые команды](docs/screenshots/terminal-saved-light-ru.png) | ![Окно подключения по Wi‑Fi: сопряжение по шестизначному коду](docs/screenshots/wifi-pair-light-ru.png) |
+| **Параметры: изображение и тема** | **Пуск: телефон ещё не подключён** |
+| ![Параметры: длинная сторона, частота кадров, битрейт и выбор темы](docs/screenshots/settings-display-dark-en.png) | ![Главное окно при запуске без подключённого телефона](docs/screenshots/main-startup-empty-light-ru.png) |
+
+Больше снимков — в [docs/screenshots](docs/screenshots).
+
 ## Возможности
 
 - **Один телефон и один показ.** Приложение следит за устройствами ADB и блокирует подключение второго телефона, пока текущий не отключён.
@@ -214,7 +232,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\make-icon.ps1
 - [docs/PROJECT_FILES.md](docs/PROJECT_FILES.md) — назначение всех файлов и каталогов, что входит в репозиторий и что исключено.
 - [design/terminal/README.md](design/terminal/README.md) — визуальная спецификация командной строки Android (24 пары SVG/PNG).
 - [qa/README.md](qa/README.md) — существующие интеграционные сценарии, загрузчик, автозапуск и фокус; независимая QA-приёмка новых функций не завершена.
-- Демонстрация: [media/FancyADBMirror.mp4](media/FancyADBMirror.mp4) — 02:06, 1920 × 1080, 60 FPS CFR, без звука, 7 053 845 байт.
 
 ## Ограничения
 
