@@ -176,7 +176,7 @@
 | Файл | Назначение |
 | --- | --- |
 | `FancyADBMirror.mp4` | Финальное демо: **02:06, 1920 × 1080, H.264 High 4.2, 60/1 fps CFR, 7560 кадров, без звука, 7 053 845 байт**; SHA-256 `e1af12af5b9115a9b1f3a7552eeff9f1fb047b7b7739d917fd59b95049d120f9`. Снято на EXE `55c32100…5621` (`release\FancyADBMirror.exe`). |
-| `FancyADBMirror-preview.png` | Предпросмотр (постер) ролика для README: кадр `frames/04-live.png` (1920 × 1080, 240 662 байта). |
+| `FancyADBMirror-preview.png` | Постер (предпросмотр) ролика: кадр `frames/04-live.png` (1920 × 1080, 240 662 байта); им начинается копия ролика, загруженная во встроенный плеер GitHub в README. |
 | `DIRECTION.md` | Режиссёрский сценарий и тайминг, координаты SVG, требования к кадрам и кодированию. |
 | `stage.svg`, `cursor.svg`, `tools-ok.svg`, `connect-ok.svg` | Векторные основы сцены, курсора и наложения состояний. |
 | `frames/01-settings.png` … `frames/08-dark.png` | 8 контрольных кадров, извлечённых из готового MP4. |

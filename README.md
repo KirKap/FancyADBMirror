@@ -17,9 +17,9 @@ Windows-приложение для показа и управления экр�
 
 ## Видео
 
-[![Демонстрационный ролик FancyADBMirror: предпросмотр](media/FancyADBMirror-preview.png)](http://github.com/user-attachments/assets/b8b3458b-f62d-42d6-9c5e-dfb76be1725d)
+https://github.com/user-attachments/assets/95fa18ea-e0eb-4427-a10f-06c589e5b53a
 
-Нажмите на предпросмотр, чтобы открыть ролик: 02:06, 1920 × 1080, 60 FPS CFR, без звука. Исходник — [media/FancyADBMirror.mp4](media/FancyADBMirror.mp4) (7 053 845 байт).
+Ролик: 02:06, 1920 × 1080, 60 FPS CFR, без звука. Исходник — [media/FancyADBMirror.mp4](media/FancyADBMirror.mp4) (7 053 845 байт); постер — [media/FancyADBMirror-preview.png](media/FancyADBMirror-preview.png).
 
 ## Скриншоты
 
