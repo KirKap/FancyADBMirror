@@ -9,6 +9,7 @@ public sealed record ScrcpyOptions(
     int BitRateMbps,
     bool ViewOnly,
     string WindowTitle,
+    bool AudioEnabled = false,
     WindowPlacementSettings? Placement = null);
 
 public static class ScrcpyArguments
@@ -19,10 +20,10 @@ public static class ScrcpyArguments
         var args = new List<string>
         {
             "--serial", o.Serial,
-            "--no-audio",
             "--window-title=" + o.WindowTitle,
             "--video-bit-rate", o.BitRateMbps.ToString(CultureInfo.InvariantCulture) + "M",
         };
+        if (!o.AudioEnabled) args.Add("--no-audio");
         if (o.MaxSize > 0) { args.Add("--max-size"); args.Add(o.MaxSize.ToString(CultureInfo.InvariantCulture)); }
         if (o.MaxFps > 0) { args.Add("--max-fps"); args.Add(o.MaxFps.ToString(CultureInfo.InvariantCulture)); }
         if (o.ViewOnly) args.Add("--no-control");

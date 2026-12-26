@@ -24,6 +24,20 @@ RU
 mDNS-устройство нельзя отключить или переподключить из карточки, для host:port
 это доступно.
 
+Звук при показе экрана
+Справа от переключателя «С управлением» / «Только просмотр» находится компактная
+кнопка-тумблер с динамиком и шкалой. По умолчанию звук выключен (перечёркнутый
+динамик, пустая шкала): scrcpy запускается с --no-audio. Нажмите кнопку, чтобы
+включить звук телефона: динамик и шкала выделяются акцентом, выбор сохраняется
+в settings.json (AudioEnabled) и применяется при следующем открытии экрана;
+текущий сеанс продолжается. Кнопка доступна с клавиатуры (Tab и пробел/Enter),
+подсказка и состояние передаются экранному диктору, подписи переведены на RU/EN.
+Передача звука работает на Android 11 и новее; на Android 11 экран телефона
+должен быть разблокирован при запуске показа. На Android 10 и ниже scrcpy
+автоматически показывает только видео. Приложения с защитой вывода (DRM) могут
+передавать тишину; при включённом звуке он воспроизводится на компьютере, а не
+на телефоне.
+
 Командная строка Android
 В карточке активного Online-телефона (в том числе во время показа scrcpy) есть
 кнопка «Командная строка». Она открывает отдельное немодальное окно (один
@@ -122,6 +136,20 @@ it opens the Online device picker (model, Wi-Fi/USB, id and state; not-ready
 devices are disabled). A single device is selected automatically; an already
 selected phone is not replaced by another one; the choice is saved. An mDNS device
 cannot be disconnected or reconnected from the card; a host:port device can.
+
+Screen mirroring audio
+To the right of the "With control" / "View only" switch is a compact toggle with a
+speaker icon and a track. Audio is off by default (muted speaker, empty track):
+scrcpy starts with --no-audio. Click the button to enable phone audio: the speaker
+and track turn accent-colored, the choice is saved to settings.json
+(AudioEnabled), and it applies the next time the screen is opened; the current
+session continues. The toggle is keyboard accessible (Tab and Space/Enter), has a
+tooltip and exposes its state to screen readers; labels are localized RU/EN.
+Audio forwarding requires Android 11 or newer; on Android 11 the phone screen
+must be unlocked when mirroring starts. On Android 10 and older scrcpy
+automatically continues with video only. Apps with protected output (DRM) may
+forward silence; with audio enabled, sound plays on the computer rather than the
+phone.
 
 Android command line
 The card of an active Online phone (including while scrcpy is running) has a

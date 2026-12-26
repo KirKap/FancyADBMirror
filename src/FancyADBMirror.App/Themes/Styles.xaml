@@ -35,6 +35,8 @@
     <Geometry x:Key="IconStopSquare">M5 5H15V15H5Z</Geometry>
     <Geometry x:Key="IconMore">M3 10h.3M10 10h.3M17 10h.3</Geometry>
     <Geometry x:Key="IconErrorCircle">M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M10 6V10.5M10 14V14.2</Geometry>
+    <Geometry x:Key="IconSoundMuted">M2 7H6L11 3V17L6 13H2Z M14 8L18 12M18 8L14 12</Geometry>
+    <Geometry x:Key="IconSoundOn">M2 7H6L11 3V17L6 13H2Z M14 7A5 5 0 0 1 14 13 M16.5 4.5A8.5 8.5 0 0 1 16.5 15.5</Geometry>
 
     <!-- Типографика -->
     <Style x:Key="TextBase" TargetType="TextBlock">
@@ -645,6 +647,74 @@
                         </MultiTrigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Переключатель звука: динамик и тумблер, без текстовой подписи -->
+    <Style x:Key="AudioToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="80"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="controls:FocusInputMode.KeyboardMode" Value="{Binding IsKeyboard, Source={x:Static controls:FocusInputMode.Current}}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="HoverLayer" Background="{DynamicResource RowHover}" CornerRadius="4" Opacity="0" IsHitTestVisible="False"/>
+                        <Border x:Name="PressLayer" Background="{DynamicResource RowPressed}" CornerRadius="4" Opacity="0" IsHitTestVisible="False"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Grid Width="20" Height="20">
+                                <Path x:Name="IconOff" Data="{StaticResource IconSoundMuted}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stretch="None"/>
+                                <Path x:Name="IconOn" Data="{StaticResource IconSoundOn}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Stretch="None" Visibility="Collapsed"/>
+                            </Grid>
+                            <Border x:Name="Track" Width="40" Height="20" Margin="9,0,0,0" CornerRadius="10" BorderThickness="1" BorderBrush="{TemplateBinding Foreground}" Background="Transparent">
+                                <Grid>
+                                    <Ellipse x:Name="Knob" Width="10" Height="10" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Left" Margin="4,0"/>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                        <Border x:Name="FocusRing" Style="{StaticResource FocusRingStyle}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="IconOff" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="IconOn" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="Track" Property="Background" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource OnAccent}"/>
+                            <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="1"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="IsChecked" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PressLayer" Property="Opacity" Value="1"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsKeyboardFocused" Value="True"/>
+                                <Condition Property="controls:FocusInputMode.KeyboardMode" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="HoverLayer" Property="Opacity" Value="0"/>
+                            <Setter TargetName="PressLayer" Property="Opacity" Value="0"/>
                             <Setter Property="Cursor" Value="Arrow"/>
                         </Trigger>
                     </ControlTemplate.Triggers>

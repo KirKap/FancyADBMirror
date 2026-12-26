@@ -26,6 +26,8 @@ public sealed class AppSettings
     public int MaxFps { get; set; } = 60;
     public int BitRateMbps { get; set; } = 8;
     public bool ControlEnabled { get; set; } = true;
+    /// <summary>Передавать звук телефона при показе экрана (scrcpy без --no-audio). По умолчанию выключен; поддерживается Android 11+.</summary>
+    public bool AudioEnabled { get; set; }
     /// <summary>Геометрия окна терминала (DIP), отдельно от настроек scrcpy; null — поведение по умолчанию.</summary>
     public WindowPlacementSettings? TerminalPlacement { get; set; }
     /// <summary>Геометрия окна scrcpy (физические пиксели рабочего стола); null — без --window-*.</summary>
@@ -51,10 +53,10 @@ public sealed class AppSettings
     public AppSettings Clone() => (AppSettings)MemberwiseClone();
 
     public bool SameVideoSettings(AppSettings other) =>
-        MaxSize == other.MaxSize && MaxFps == other.MaxFps && BitRateMbps == other.BitRateMbps && ControlEnabled == other.ControlEnabled;
+        MaxSize == other.MaxSize && MaxFps == other.MaxFps && BitRateMbps == other.BitRateMbps && ControlEnabled == other.ControlEnabled && AudioEnabled == other.AudioEnabled;
 
     public ScrcpyOptions ToScrcpyOptions(AdbDevice device) =>
-        new(device.Serial, MaxSize, MaxFps, BitRateMbps, !ControlEnabled, $"FancyADBMirror — {device.DisplayName}");
+        new(device.Serial, MaxSize, MaxFps, BitRateMbps, !ControlEnabled, $"FancyADBMirror — {device.DisplayName}", AudioEnabled);
 
     private static string? Blank(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 }

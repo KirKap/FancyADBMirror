@@ -972,6 +972,25 @@ public partial class MainWindow : Window
             AnnounceMode(Loc.T(wantControl ? "mode.nextAnnounceControl" : "mode.nextAnnounceView"));
     }
 
+    private void AudioToggleButton_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_closed || _syncingMode) return;
+        if (_disconnecting || _mode is not (MainMode.Idle or MainMode.Running))
+        {
+            _syncingMode = true;
+            try { AudioToggleButton.IsChecked = _settings.AudioEnabled; }
+            finally { _syncingMode = false; }
+            return;
+        }
+        var wantAudio = AudioToggleButton.IsChecked == true;
+        if (_settings.AudioEnabled == wantAudio) return;
+        _settings.AudioEnabled = wantAudio;
+        _app.SaveSettings();
+        UpdateUi();
+        if (_mode == MainMode.Running)
+            AnnounceMode(Loc.T(wantAudio ? "mode.nextAnnounceAudioOn" : "mode.nextAnnounceAudioOff"));
+    }
+
     private void ImageLinkButton_Click(object sender, RoutedEventArgs e) => OpenSettings(0, null);
 
     // ───────────────────────── командная строка Android ─────────────────────────
@@ -1235,8 +1254,10 @@ public partial class MainWindow : Window
         if (ok == true && dlg.Result is not null)
         {
             var currentControl = _settings.ControlEnabled;
+            var currentAudio = _settings.AudioEnabled;
             CopySettings(dlg.Result, _settings);
             _settings.ControlEnabled = currentControl;
+            _settings.AudioEnabled = currentAudio;
             _app.SaveSettings();
             await ReloadToolsAsync();
             if (_closed) return;
@@ -1270,6 +1291,7 @@ public partial class MainWindow : Window
         to.MaxFps = from.MaxFps;
         to.BitRateMbps = from.BitRateMbps;
         to.ControlEnabled = from.ControlEnabled;
+        to.AudioEnabled = from.AudioEnabled;
         to.Theme = from.Theme;
         to.CloseAction = from.CloseAction;
     }
@@ -1853,14 +1875,17 @@ public partial class MainWindow : Window
     private void LayoutModeRow(double contentWidth)
     {
         ImageLayoutKind kind;
-        if (!_narrow && contentWidth >= 600 - 0.5)
+        const double groupWidth = 328;
+        const double audioWidth = 80;
+        const double groupAudioGap = 12;
+        if (!_narrow && contentWidth >= 600 + groupAudioGap + audioWidth - 0.5)
         {
             kind = ImageLayoutKind.Full;
         }
         else
         {
             var compactWidth = WindowHelper.MeasureText(Loc.T("image.label"), 14, FontWeights.Normal) + 12 + 7 + 18;
-            var available = contentWidth - 328 - 16;
+            var available = contentWidth - groupWidth - groupAudioGap - audioWidth - 16;
             kind = compactWidth <= available + 0.5 ? ImageLayoutKind.CompactSide : ImageLayoutKind.CompactBelow;
         }
         _imageLayout = kind;
@@ -1924,6 +1949,13 @@ public partial class MainWindow : Window
             ViewSegment.IsEnabled = enabled;
             ControlSegment.IsTabStop = control;
             ViewSegment.IsTabStop = !control;
+            var audio = _settings.AudioEnabled;
+            AudioToggleButton.IsChecked = audio;
+            var audioTip = Loc.T(audio ? "mode.audioOnTip" : "mode.audioOffTip");
+            AudioToggleButton.ToolTip = audioTip;
+            AutomationProperties.SetName(AudioToggleButton, Loc.T("mode.audio"));
+            AutomationProperties.SetHelpText(AudioToggleButton, audioTip);
+            AudioToggleButton.IsEnabled = enabled;
         }
         finally
         {
@@ -2033,10 +2065,11 @@ public partial class MainWindow : Window
         {
             case ImageLayoutKind.Full:
                 ModeCol0.Width = new GridLength(328);
-                ModeCol1.Width = new GridLength(22);
+                ModeCol1.Width = new GridLength(12);
+                ModeColGap.Width = new GridLength(22);
                 ModeCol2.Width = new GridLength(1, GridUnitType.Star);
                 Grid.SetRow(ImageLinkButton, 0);
-                Grid.SetColumn(ImageLinkButton, 2);
+                Grid.SetColumn(ImageLinkButton, 4);
                 ImageLinkButton.Height = 57;
                 ImageLinkButton.Width = double.NaN;
                 ImageLinkButton.HorizontalAlignment = HorizontalAlignment.Stretch;
@@ -2046,10 +2079,11 @@ public partial class MainWindow : Window
                 break;
             case ImageLayoutKind.CompactSide:
                 ModeCol0.Width = new GridLength(328);
-                ModeCol1.Width = new GridLength(16);
+                ModeCol1.Width = new GridLength(12);
+                ModeColGap.Width = new GridLength(16);
                 ModeCol2.Width = new GridLength(1, GridUnitType.Star);
                 Grid.SetRow(ImageLinkButton, 0);
-                Grid.SetColumn(ImageLinkButton, 2);
+                Grid.SetColumn(ImageLinkButton, 4);
                 ImageLinkButton.Height = 36;
                 ImageLinkButton.Width = double.NaN;
                 ImageLinkButton.HorizontalAlignment = HorizontalAlignment.Right;
@@ -2059,11 +2093,12 @@ public partial class MainWindow : Window
                 break;
             default:
                 ModeCol0.Width = new GridLength(328);
-                ModeCol1.Width = new GridLength(0);
+                ModeCol1.Width = new GridLength(12);
+                ModeColGap.Width = new GridLength(0);
                 ModeCol2.Width = new GridLength(0);
                 Grid.SetRow(ImageLinkButton, 1);
                 Grid.SetColumn(ImageLinkButton, 0);
-                Grid.SetColumnSpan(ImageLinkButton, 3);
+                Grid.SetColumnSpan(ImageLinkButton, 5);
                 ImageLinkButton.Height = 32;
                 ImageLinkButton.Width = double.NaN;
                 ImageLinkButton.HorizontalAlignment = HorizontalAlignment.Left;

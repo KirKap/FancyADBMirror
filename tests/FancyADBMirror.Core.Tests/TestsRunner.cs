@@ -857,6 +857,12 @@ internal static class TestsRunner
         Check.NotContains("--max-fps", view, "без ограничения fps флаг не добавляется");
         Check.Contains("--video-bit-rate|16M", view, "битрейт 16");
         Check.Contains("--no-control", view, "только просмотр");
+        Check.Contains("--no-audio", view, "по умолчанию звук выключен");
+
+        var audio = string.Join("|", ScrcpyArguments.Build(new ScrcpyOptions("USB123", 1080, 60, 8, false, "FancyADBMirror — Phone", AudioEnabled: true)));
+        Check.NotContains("--no-audio", audio, "звук включён — --no-audio не передаётся");
+        Check.NotContains("--require-audio", audio, "неподдерживаемое аудио не роняет запуск");
+        Check.Contains("--serial|USB123", audio, "остальные аргументы сохранены при звуке");
         return Task.CompletedTask;
     }
 
@@ -1023,11 +1029,12 @@ internal static class TestsRunner
         Check.Equal(60, defaults.MaxFps, "fps по умолчанию");
         Check.Equal(8, defaults.BitRateMbps, "битрейт по умолчанию");
         Check.True(defaults.ControlEnabled, "управление включено по умолчанию");
+        Check.False(defaults.AudioEnabled, "звук по умолчанию выключен");
         Check.True(defaults.Language is null, "язык по умолчанию не зафиксирован");
         Check.Equal("system", defaults.Theme, "тема по умолчанию — системная");
         Check.Equal("exit", defaults.CloseAction, "действие крестика по умолчанию — полный выход");
 
-        var s = new AppSettings { MaxSize = 720, MaxFps = 30, BitRateMbps = 16, ControlEnabled = false, AdbPath = " C:\\tools with spaces\\adb.exe ", LastSerial = "USB123", Language = "en", Theme = "dark", CloseAction = "tray" };
+        var s = new AppSettings { MaxSize = 720, MaxFps = 30, BitRateMbps = 16, ControlEnabled = false, AudioEnabled = true, AdbPath = " C:\\tools with spaces\\adb.exe ", LastSerial = "USB123", Language = "en", Theme = "dark", CloseAction = "tray" };
         var savedPath = store.Save(s);
         Check.Equal(portable, savedPath, "сохранено рядом с программой");
         var loaded = new SettingsStore(portable, fallback).Load();
@@ -1035,6 +1042,7 @@ internal static class TestsRunner
         Check.Equal(30, loaded.MaxFps, "fps сохранён");
         Check.Equal(16, loaded.BitRateMbps, "битрейт сохранён");
         Check.False(loaded.ControlEnabled, "режим просмотра сохранён");
+        Check.True(loaded.AudioEnabled, "звук сохранён");
         Check.Equal("C:\\tools with spaces\\adb.exe", loaded.AdbPath, "путь с пробелами сохранён");
         Check.Equal("USB123", loaded.LastSerial, "последний serial сохранён");
         Check.Equal("en", loaded.Language, "выбор языка сохранён");
@@ -1590,6 +1598,7 @@ internal static class TestsRunner
         var legacy = System.Text.Json.JsonSerializer.Deserialize<AppSettings>("{\"MaxSize\":720,\"ControlEnabled\":false}")!;
         legacy.Normalize();
         Check.True(legacy.TerminalPlacement is null && legacy.ScrcpyPlacement is null, "старый settings.json без геометрии читается с значениями по умолчанию");
+        Check.False(legacy.AudioEnabled, "старый settings.json без звука читается с выключенным звуком");
         var broken = System.Text.Json.JsonSerializer.Deserialize<AppSettings>("{\"TerminalPlacement\":{\"Left\":0,\"Top\":0,\"Width\":0,\"Height\":100},\"ScrcpyPlacement\":{\"Left\":0,\"Top\":0,\"Width\":-5,\"Height\":-5}}")!;
         broken.Normalize();
         Check.True(broken.TerminalPlacement is null && broken.ScrcpyPlacement is null, "битые значения геометрии отбрасываются при загрузке");

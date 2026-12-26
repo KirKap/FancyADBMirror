@@ -121,11 +121,12 @@ pwsh -NoProfile -File packaging\verify-release.ps1
 - Результат дублируется в `packaging/verify/verify-result.txt`; код возврата 0 —
   PASS.
 
-## Финальные артефакты 1.0.0
+## Финальные артефакты 1.1.0
 
-- `dist/FancyADBMirror-1.0.0-win-x64-portable.zip` — 61 193 605 байт, SHA-256 `dffee296858db928cf9bddd16d77f540d0218cbc025b2f39f0b7b93f1ada4ea2` (рядом `.sha256`). README внутри архива обновлён; EXE внутри не изменился.
-- `release/FancyADBMirror.exe` и `FancyADBMirror/FancyADBMirror.exe` в ZIP — 66 579 941 байт, SHA-256 `55c32100cbde87b0d5ff630155d2255ba27b4de3b23fe225c3f78564b4705621` (та же сборка, на которой снято видео).
-- `verify-release.ps1` на этом архиве — PASS; `release\data\settings.json` не изменён.
+- `dist/FancyADBMirror-1.1.0-win-x64-portable.zip` — 61 196 079 байт, SHA-256 `9fc40f069f12cc45d8428effea0a721b54a6764de62a6f0e533039db4f5b3314` (рядом `.sha256`). README внутри архива дополнен разделом о звуке; EXE пересобран с переключателем звука.
+- `release/FancyADBMirror.exe` и `FancyADBMirror/FancyADBMirror.exe` в ZIP — 66 581 250 байт, SHA-256 `e148037a161fff9c4b89bf74ab4483406c83d43fa30677e3d502a191ec06e072`.
+- `release/README.txt` — 17 666 байт, SHA-256 `0e59fb14b2597a79c9b7fe5dfb85e41a12c41bc321b32a081d04586ce763dcf7` (тот же файл в ZIP).
+- `verify-release.ps1` на этом архиве — PASS; `release\data\settings.json` не изменён, значение автозапуска пользователя восстановлено без изменений.
 
 ## Ограничения
 

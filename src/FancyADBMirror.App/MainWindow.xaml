@@ -241,7 +241,9 @@
                     <Grid x:Name="ModeRow" Margin="0,4,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition x:Name="ModeCol0" Width="328"/>
-                            <ColumnDefinition x:Name="ModeCol1" Width="22"/>
+                            <ColumnDefinition x:Name="ModeCol1" Width="12"/>
+                            <ColumnDefinition x:Name="ModeColAudio" Width="Auto"/>
+                            <ColumnDefinition x:Name="ModeColGap" Width="16"/>
                             <ColumnDefinition x:Name="ModeCol2" Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
@@ -272,7 +274,8 @@
                                 </Grid>
                             </Grid>
                         </StackPanel>
-                        <Button x:Name="ImageLinkButton" Grid.Row="0" Grid.Column="2" Style="{StaticResource ImageBlockButtonStyle}" Click="ImageLinkButton_Click"/>
+                        <ToggleButton x:Name="AudioToggleButton" Grid.Row="0" Grid.Column="2" Style="{StaticResource AudioToggleStyle}" VerticalAlignment="Bottom" Checked="AudioToggleButton_Changed" Unchecked="AudioToggleButton_Changed"/>
+                        <Button x:Name="ImageLinkButton" Grid.Row="0" Grid.Column="4" Style="{StaticResource ImageBlockButtonStyle}" Click="ImageLinkButton_Click"/>
                     </Grid>
                     <Border x:Name="ModeBottomSpacer" Height="7"/>
                 </StackPanel>
