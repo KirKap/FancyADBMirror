@@ -217,10 +217,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\make-icon.ps1
 - `scripts\verify-theme.ps1` — вспомогательная внеэкранная проверка поля выбора темы и меню темы.
 - Снимки меню трея при 100 % и увеличенном масштабе находятся в `docs\screenshots\`.
 
-## Контрольные суммы сборки 1.1.0
+## Контрольные суммы сборки 1.1.1
 
-- `FancyADBMirror-1.1.0-win-x64-portable.zip` (ассет релиза v1.1.0): 61 196 079 байт, SHA-256 `9fc40f069f12cc45d8428effea0a721b54a6764de62a6f0e533039db4f5b3314` (рядом `.sha256`).
-- `FancyADBMirror.exe` внутри ZIP (и в локальной папке `release\`): 66 581 250 байт, SHA-256 `e148037a161fff9c4b89bf74ab4483406c83d43fa30677e3d502a191ec06e072`.
+- `FancyADBMirror-1.1.1-win-x64-portable.zip` (ассет релиза v1.1.1): 61 196 071 байт, SHA-256 `ecb6c90617ad2a17b45f51c89b7c0f86c35989b3b2d0f8b79f5f8debb4454980` (рядом `.sha256`).
+- `FancyADBMirror.exe` внутри ZIP (и в локальной папке `release\`): 66 581 244 байта, SHA-256 `4268864bea60a77820fdeaa09e8cd29277e416a6b6a449b3b5da8c4aea87e5c2`.
 - `README.txt` в архиве и `release\`: 17 666 байт, SHA-256 `0e59fb14b2597a79c9b7fe5dfb85e41a12c41bc321b32a081d04586ce763dcf7`.
 - `media\FancyADBMirror.mp4` (релиз v1.0.0): 7 053 845 байт, SHA-256 `e1af12af5b9115a9b1f3a7552eeff9f1fb047b7b7739d917fd59b95049d120f9`; 02:06, 1920 × 1080, H.264 High 4.2, 60/1 fps CFR, 7560 кадров, без звука; снято на EXE `55c32100…5621` версии 1.0.0.
 - `release\data\settings.json` — пользовательские настройки локальной сборки, в репозиторий и релиз не входят; при обновлении `release\` сохраняются.

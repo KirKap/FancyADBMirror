@@ -508,6 +508,7 @@
         <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="controls:FocusInputMode.KeyboardMode" Value="{Binding IsKeyboard, Source={x:Static controls:FocusInputMode.Current}}"/>
         <Setter Property="ItemContainerStyle" Value="{StaticResource AppComboBoxItemStyle}"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -542,9 +543,13 @@
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsKeyboardFocusWithin" Value="True"/>
+                                <Condition Property="controls:FocusInputMode.KeyboardMode" Value="True"/>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="FocusRing" Property="Visibility" Value="Visible"/>
-                        </Trigger>
+                        </MultiTrigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
                         </Trigger>

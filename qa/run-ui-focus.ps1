@@ -7,7 +7,8 @@ app with a portable settings file and an isolated PATH, then:
   1. clicks RefreshButton with a real mouse click and checks that no focus ring
      (#006B64) is painted around it after the pointer leaves;
   2. presses Tab and checks that keyboard focus moves and a focus ring is painted
-     around the newly focused control.
+     around the newly focused control;
+  3. checks mouse, Tab and mouse again on the settings combo boxes.
 
 Usage:
   powershell -NoProfile -ExecutionPolicy Bypass -File qa\run-ui-focus.ps1
@@ -247,7 +248,7 @@ try {
 
     $root = [System.Windows.Automation.AutomationElement]::RootElement
     $pidCond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty, $proc.Id)
-    $win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $pidCond)
+    $win = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
     if (-not $win) { throw 'UIA main window not found' }
     $btnCond = New-Object System.Windows.Automation.AndCondition(
         (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::AutomationIdProperty, 'RefreshButton')),
@@ -285,6 +286,7 @@ try {
 
     # Press Tab and inspect focused element + ring.
     [void][QaNative]::SetForegroundWindow($hwnd)
+    if ([System.Windows.Automation.AutomationElement]::FocusedElement.Current.ProcessId -ne $proc.Id) { throw 'Main window lost focus' }
     [QaNative]::keybd_event(0x09, 0, 0, [UIntPtr]::Zero)
     Start-Sleep -Milliseconds 60
     [QaNative]::keybd_event(0x09, 0, 2, [UIntPtr]::Zero)
@@ -303,6 +305,54 @@ try {
     Check ($fid -ne '' -and $fid -ne 'RefreshButton') "Tab moves keyboard focus to another control (id='$fid')"
     Check ($tabCount -gt 40) "focus ring is visible on keyboard Tab focus (pixels=$tabCount)"
     $tabShot.Bitmap.Dispose()
+
+    function Find-Control($parent, $id) {
+        $condition = [System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::AutomationIdProperty, $id)
+        $parent.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $condition)
+    }
+    function Click-Combo($combo) {
+        $r = $combo.Current.BoundingRectangle
+        [void][QaNative]::SetCursorPos([int]($r.Left + 20), [int]($r.Top + 15))
+        Start-Sleep -Milliseconds 100
+        [QaNative]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
+        [QaNative]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
+        Start-Sleep -Milliseconds 300
+    }
+    function Get-ComboPixels($combo, $name) {
+        $r = $combo.Current.BoundingRectangle
+        $shot = Capture-Window $settingsHandle (Join-Path $WorkDir "$name.png")
+        $rect = [System.Drawing.Rectangle]::new($r.Left, $r.Top, $r.Width, $r.Height)
+        $count = Count-FocusPixels $shot.Bitmap $rect $shot.Rect 5
+        $shot.Bitmap.Dispose()
+        Write-Host "  $name focus pixels: $count"
+        return $count
+    }
+    (Find-Control $win 'SettingsButton').GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    Start-Sleep -Milliseconds 800
+    foreach ($dialog in $root.FindAll([System.Windows.Automation.TreeScope]::Children, $pidCond)) {
+        $size = Find-Control $dialog 'SizeCombo'
+        if ($size) { break }
+    }
+    if (-not $size) { throw 'SizeCombo not found' }
+    $dialog = $size
+    while (-not $dialog.Current.NativeWindowHandle) {
+        $dialog = [System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($dialog)
+    }
+    $settingsHandle = [IntPtr]$dialog.Current.NativeWindowHandle
+    [void][QaNative]::SetForegroundWindow($settingsHandle)
+    Click-Combo $size
+    Click-Combo $size
+    Check ($size.Current.HasKeyboardFocus -and (Get-ComboPixels $size 'size-click') -lt 40) 'Mouse focus hides SizeCombo ring'
+    if ([System.Windows.Automation.AutomationElement]::FocusedElement.Current.ProcessId -ne $proc.Id) { throw 'Settings lost focus' }
+    [QaNative]::keybd_event(9, 0, 0, [UIntPtr]::Zero)
+    [QaNative]::keybd_event(9, 0, 2, [UIntPtr]::Zero)
+    Start-Sleep -Milliseconds 350
+    $fps = Find-Control $dialog 'FpsCombo'
+    Check ($fps.Current.HasKeyboardFocus -and (Get-ComboPixels $fps 'fps-tab') -gt 40) 'Tab shows FpsCombo ring'
+    Click-Combo $fps
+    Click-Combo $fps
+    Check ($fps.Current.HasKeyboardFocus -and (Get-ComboPixels $fps 'fps-click') -lt 40) 'Mouse hides ring after Tab'
+    $dialog.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
 }
 catch {
     Write-Host "  FAIL UI automation exception: $($_.Exception.Message)"
