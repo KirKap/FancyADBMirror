@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="544" viewBox="0 0 880 544" lang="en">
+<style>text{font-family:'Segoe UI Variable Text','Segoe UI',sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect x="0" y="0" width="880" height="544" rx="0" fill="#F3F6F6"/>
+<text x="24" y="38" font-size="16" fill="#172628" font-weight="600" text-anchor="start" class="ui">Pixel 8</text>
+<path transform="translate(96 24) scale(0.9)" d="M1 7Q10 -1 19 7M4 10Q10 4.5 16 10M7 13Q10 10 13 13M10 16V16.3" fill="none" stroke="#506265" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120" y="38" font-size="14" fill="#172628" font-weight="400" text-anchor="start" class="ui">Wi-Fi</text>
+<text x="169" y="38" font-size="13" fill="#506265" font-weight="400" text-anchor="start" class="mono">192.168.1.24:37851</text>
+<path transform="translate(758 24) scale(0.9)" d="M3 10L8 15L17 5" fill="none" stroke="#216B40" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="856" y="38" font-size="14" fill="#216B40" font-weight="600" text-anchor="end" class="ui">Connected</text>
+<rect x="24.5" y="64.5" width="535" height="359" rx="8" fill="#FFFFFF" stroke="#D6DFDF" stroke-width="1"/>
+<path transform="translate(40 85) scale(1.1)" d="M2 4H18Q19 4 19 5V15Q19 16 18 16H2Q1 16 1 15V5Q1 4 2 4ZM5 7L8 10L5 13M10 13H14" fill="none" stroke="#006B64" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="72" y="103" font-size="18" fill="#172628" font-weight="600" text-anchor="start" class="ui">Android command line</text>
+<text x="40" y="137" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">Commands run on the selected phone through ADB.</text>
+<text x="40" y="159" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">Enter a command without the adb shell prefix.</text>
+<text x="40" y="205" font-size="14" fill="#172628" font-weight="600" text-anchor="start" class="ui">Insert an example</text>
+<path transform="translate(40 225) scale(0.8)" d="M3 10H17M11 4L17 10L11 16" fill="none" stroke="#006B64" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="66" y="238" font-size="14" fill="#006B64" font-weight="400" text-anchor="start" class="mono">getprop ro.build.version.release</text>
+<path transform="translate(40 261) scale(0.8)" d="M3 10H17M11 4L17 10L11 16" fill="none" stroke="#006B64" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="66" y="274" font-size="14" fill="#006B64" font-weight="400" text-anchor="start" class="mono">wm size</text>
+<path transform="translate(40 297) scale(0.8)" d="M3 10H17M11 4L17 10L11 16" fill="none" stroke="#006B64" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="66" y="310" font-size="14" fill="#006B64" font-weight="400" text-anchor="start" class="mono">df -h /data</text>
+<rect x="576.5" y="64.5" width="279" height="359" rx="8" fill="#FFFFFF" stroke="#D6DFDF" stroke-width="1"/>
+<path transform="translate(591 79) scale(0.9)" d="M10 1.6L12.6 7L18.6 7.8L14.3 12L15.3 18L10 15.2L4.7 18L5.7 12L1.4 7.8L7.4 7Z" fill="#006B64" stroke="#006B64" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="618" y="93" font-size="15" fill="#172628" font-weight="600" text-anchor="start" class="ui">Saved commands</text>
+<text x="840" y="93" font-size="13" fill="#506265" font-weight="400" text-anchor="end" class="ui">0</text>
+<rect x="592" y="110" width="248" height="1" rx="0" fill="#D6DFDF"/>
+<text x="592" y="146" font-size="14" fill="#172628" font-weight="600" text-anchor="start" class="ui">No saved commands</text>
+<text x="592" y="172" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">Type a command and select</text>
+<text x="592" y="193" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">the star next to the input.</text>
+<text x="592" y="227" font-size="13" fill="#506265" font-weight="400" text-anchor="start" class="ui">Your commands stay on this</text>
+<text x="592" y="246" font-size="13" fill="#506265" font-weight="400" text-anchor="start" class="ui">computer after restart.</text>
+<text x="24" y="453" font-size="13" fill="#506265" font-weight="400" text-anchor="start" class="ui">Ready</text>
+<path transform="translate(514 440) scale(0.8)" d="M7 7H17V18H7ZM13 4V2H3V13H4" fill="none" stroke="#506265" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="536" y="453" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">Copy</text>
+<path transform="translate(646 440) scale(0.8)" d="M3 5H17M8 5V2.5H12V5M5 5L6 17H14L15 5M8.5 8V14M11.5 8V14" fill="none" stroke="#506265" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="668" y="453" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">Clear</text>
+<path transform="translate(762 439) scale(0.85)" d="M2 9A8 8 0 1 1 4 15M2 4V9H7M10 5V10L13 12" fill="none" stroke="#506265" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="785" y="453" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">History</text>
+<rect x="0" y="468" width="880" height="1" rx="0" fill="#D6DFDF"/>
+<rect x="25" y="485" width="698" height="38" rx="4" fill="#FFFFFF" stroke="#006B64" stroke-width="2"/>
+<text x="36" y="509" font-size="14" fill="#006B64" font-weight="700" text-anchor="start" class="mono">$</text>
+<text x="56" y="509" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">Enter an Android shell command…</text>
+<rect x="56" y="494" width="1" height="20" rx="0" fill="#172628"/>
+<rect x="680" y="493" width="1" height="22" rx="0" fill="#D6DFDF"/>
+<path transform="translate(692 494) scale(1)" d="M10 1.6L12.6 7L18.6 7.8L14.3 12L15.3 18L10 15.2L4.7 18L5.7 12L1.4 7.8L7.4 7Z" fill="none" stroke="#778687" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="736" y="484" width="120" height="40" rx="4" fill="#E1EBEA"/>
+<text x="796" y="509" font-size="14" fill="#506265" font-weight="600" text-anchor="middle" class="ui">Run</text>
+</svg>

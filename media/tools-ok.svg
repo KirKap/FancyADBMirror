@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="896" viewBox="0 0 552 448">
+<title>FancyADBMirror — исправный scrcpy для демонстрации</title>
+<rect x="20" y="250" width="510" height="30" fill="#f3f6f6"/>
+<path d="M26 264l4 4 9-10" fill="none" stroke="#216b40" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="268" font-family="Segoe UI" font-size="13" fill="#216b40">scrcpy detected</text>
+</svg>

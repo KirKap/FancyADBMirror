@@ -1,0 +1,19 @@
+{
+    "ScrcpyMode":  "run",
+    "Devices":  [
+                    {
+                        "Serial":  "RDN13QA0001",
+                        "State":  "device",
+                        "Model":  "Redmi_Note_13",
+                        "BatteryLevel":  62,
+                        "BatteryStatus":  3,
+                        "Props":  {
+                                      "ro.product.marketname":  "Redmi Note 13",
+                                      "ro.product.model":  "2312DRAABG",
+                                      "ro.product.brand":  "Xiaomi",
+                                      "ro.product.manufacturer":  "Xiaomi",
+                                      "ro.product.name":  "gold"
+                                  }
+                    }
+                ]
+}

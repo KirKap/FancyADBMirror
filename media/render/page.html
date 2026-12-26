@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FancyADBMirror render frame</title>
+<link rel="stylesheet" href="/scene.css">
+</head>
+<body>
+<div id="root">
+  <img id="stage" src="/media/stage.svg" alt="">
+  <div id="main">
+    <img id="mLight" alt="">
+    <img id="mDark" alt="">
+    <img id="mMenu" alt="">
+  </div>
+  <img id="mTitleDark" src="/assets/m-titlebar-dark.svg" alt="">
+  <div id="dim"></div>
+
+  <div id="sDialog">
+    <svg id="sHdrLight" class="hdr hdr-light" width="1104" height="72" viewBox="0 0 1104 72"></svg>
+    <svg id="sHdrDark" class="hdr hdr-dark" width="1104" height="72" viewBox="0 0 1104 72"></svg>
+    <img id="sLight" alt="">
+    <img id="sDark" alt="">
+    <img id="sMenu" alt="">
+    <img id="sToolsOk" src="/media/tools-ok.svg" width="1104" height="896" alt="">
+    <div id="sBorderLight"></div>
+    <div id="sBorderDark"></div>
+  </div>
+
+  <div id="wDialog">
+    <svg id="wHdrLight" class="hdr hdr-light" width="1008" height="72" viewBox="0 0 1008 72"></svg>
+    <img id="wLight" alt="">
+    <svg id="wFieldOverlay" viewBox="0 0 504 420">
+      <rect x="324" y="224" width="147" height="23" fill="#ffffff"/>
+      <text id="wDigits" x="328" y="240" font-family="Consolas, monospace" font-size="13" fill="#172628"></text>
+      <line id="wCaret" x1="328" y1="226" x2="328" y2="244" stroke="#172628" stroke-width="1"/>
+    </svg>
+    <img id="wConnectOk" src="/media/connect-ok.svg" width="1008" height="840" alt="">
+    <div id="wBorderLight"></div>
+  </div>
+
+  <div id="hiLayer"></div>
+  <svg id="ringLayer" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+  <img id="cursor" src="/media/cursor.svg" width="48" height="60" alt="">
+</div>
+<script src="/scene.js"></script>
+</body>
+</html>

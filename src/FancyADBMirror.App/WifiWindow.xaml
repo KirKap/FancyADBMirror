@@ -1,0 +1,123 @@
+<Window x:Class="FancyADBMirror.App.WifiWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:FancyADBMirror.App.Controls"
+        Title="Подключить по Wi-Fi" Width="504" Height="420" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource WindowBg}"
+        FontFamily="{StaticResource UiFont}" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+    <Grid x:Name="Root" Background="{DynamicResource WindowBg}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Вступление -->
+        <StackPanel Grid.Row="0" Margin="24,24,24,0">
+            <TextBlock x:Name="Intro1" Style="{StaticResource TextBase}"/>
+            <TextBlock x:Name="Intro2a" Style="{StaticResource TextBase}"/>
+            <TextBlock x:Name="Intro2b" Style="{StaticResource TextBase}"/>
+        </StackPanel>
+
+        <!-- Вкладки -->
+        <Grid Grid.Row="1" Margin="24,15,24,0" Height="28">
+            <Border Height="1" VerticalAlignment="Bottom" Background="{DynamicResource SeparatorBrush}"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                <RadioButton x:Name="PairTab" Style="{StaticResource TabRadioStyle}" GroupName="wifiTabs" Checked="Tab_Checked"/>
+                <RadioButton x:Name="ConnectTab" Style="{StaticResource TabRadioStyle}" GroupName="wifiTabs" Checked="Tab_Checked"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Содержимое вкладок -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" Background="Transparent">
+            <Grid Margin="24,12,24,8">
+                <!-- Сопряжение -->
+                <StackPanel x:Name="PairPanel">
+                    <TextBlock x:Name="PairInstr1" Style="{StaticResource TextBase}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="PairInstr2" Style="{StaticResource TextBase}" TextWrapping="Wrap"/>
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="164"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="PairIpLabel" Style="{StaticResource TextBase}"/>
+                            <controls:PlaceholderTextBox x:Name="PairIpBox" Style="{StaticResource AppTextBoxStyle}" FontFamily="{StaticResource MonoFont}" FontSize="13" Height="36" MaxLength="253" Margin="0,2,0,0"
+                                                          PreviewTextInput="Ip_PreviewTextInput" TextChanged="AnyBox_TextChanged"/>
+                            <TextBlock x:Name="PairIpError" Style="{StaticResource TextSmall}" Foreground="{DynamicResource Error}" Margin="0,2,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock x:Name="PairPortLabel" Style="{StaticResource TextBase}"/>
+                            <controls:PlaceholderTextBox x:Name="PairPortBox" Style="{StaticResource AppTextBoxStyle}" FontFamily="{StaticResource MonoFont}" FontSize="13" Height="36" MaxLength="5" Margin="0,2,0,0"
+                                                          PreviewTextInput="Digits_PreviewTextInput" TextChanged="AnyBox_TextChanged"/>
+                            <TextBlock x:Name="PairPortError" Style="{StaticResource TextSmall}" Foreground="{DynamicResource Error}" Margin="0,2,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="152"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="PairCodeLabel" Style="{StaticResource TextBase}"/>
+                            <controls:PlaceholderTextBox x:Name="PairCodeBox" Style="{StaticResource AppTextBoxStyle}" FontFamily="{StaticResource MonoFont}" FontSize="13" Height="36" MaxLength="6" Margin="0,2,0,0"
+                                                          PreviewTextInput="Digits_PreviewTextInput" TextChanged="AnyBox_TextChanged"/>
+                            <TextBlock x:Name="PairCodeError" Style="{StaticResource TextSmall}" Foreground="{DynamicResource Error}" Margin="0,2,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0,22,0,0">
+                            <TextBlock x:Name="PairHint1" Style="{StaticResource TextSmall}"/>
+                            <Button x:Name="PairGoConnectLink" Style="{StaticResource InlineLinkButtonStyle}" FontSize="13" HorizontalAlignment="Left" Margin="0,-1,0,0" Click="PairGoConnectLink_Click"/>
+                            <TextBlock x:Name="PairServerError" Style="{StaticResource TextSmall}" Foreground="{DynamicResource Error}" TextWrapping="Wrap" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Подключение -->
+                <StackPanel x:Name="ConnectPanel" Visibility="Collapsed">
+                    <TextBlock x:Name="ConnectInstr1" Style="{StaticResource TextBase}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ConnectInstr2" Style="{StaticResource TextBase}" TextWrapping="Wrap"/>
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="164"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="ConnectIpLabel" Style="{StaticResource TextBase}"/>
+                            <controls:PlaceholderTextBox x:Name="ConnectIpBox" Style="{StaticResource AppTextBoxStyle}" FontFamily="{StaticResource MonoFont}" FontSize="13" Height="36" MaxLength="253" Margin="0,2,0,0"
+                                                          PreviewTextInput="Ip_PreviewTextInput" TextChanged="AnyBox_TextChanged"/>
+                            <TextBlock x:Name="ConnectIpError" Style="{StaticResource TextSmall}" Foreground="{DynamicResource Error}" Margin="0,2,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock x:Name="ConnectPortLabel" Style="{StaticResource TextBase}"/>
+                            <controls:PlaceholderTextBox x:Name="ConnectPortBox" Style="{StaticResource AppTextBoxStyle}" FontFamily="{StaticResource MonoFont}" FontSize="13" Height="36" MaxLength="5" Margin="0,2,0,0"
+                                                          PreviewTextInput="Digits_PreviewTextInput" TextChanged="AnyBox_TextChanged"/>
+                            <TextBlock x:Name="ConnectPortError" Style="{StaticResource TextSmall}" Foreground="{DynamicResource Error}" Margin="0,2,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="ConnectHint" Style="{StaticResource TextSmall}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    <Grid x:Name="ConnectMessageRow" Margin="0,17,0,0" MinHeight="20" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Path x:Name="ConnectMessageIcon" Grid.Column="0" Width="16" Height="16" Stretch="None" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="ConnectMessageText" Grid.Column="1" Style="{StaticResource TextBase}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Нижние действия -->
+        <Border Grid.Row="3" BorderBrush="{DynamicResource SeparatorBrush}" BorderThickness="0,1,0,0" Padding="24,15,24,24">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="PrimaryActionButton" Style="{StaticResource PrimaryButtonStyle}" Height="36" Padding="16,0,16,0" MinWidth="132" Click="PrimaryAction_Click"/>
+                <Button x:Name="CancelButton" Style="{StaticResource SecondaryButtonStyle}" Width="96" Height="36" Margin="12,0,0,0" Click="Cancel_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

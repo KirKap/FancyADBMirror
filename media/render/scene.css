@@ -1,0 +1,195 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #D4E5E2;
+}
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+img { display: block; user-select: none; -webkit-user-drag: none; }
+
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 0;
+}
+
+#main {
+  position: absolute;
+  left: 312px;
+  top: 120px;
+  width: 1296px;
+  height: 912px;
+  overflow: hidden;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  background: #f3f6f6;
+  z-index: 2;
+}
+#main img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1296px;
+  height: 912px;
+}
+#mDark, #mMenu { opacity: 0; }
+
+#mTitleDark {
+  position: absolute;
+  left: 311px;
+  top: 47px;
+  width: 1298px;
+  height: 986px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#dim {
+  position: absolute;
+  left: 312px;
+  top: 47px;
+  width: 1296px;
+  height: 985px;
+  background: #172628;
+  border-radius: 16px;
+  opacity: 0;
+  z-index: 5;
+}
+
+#sDialog {
+  position: absolute;
+  left: 408px;
+  top: 56px;
+  width: 1104px;
+  height: 968px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20);
+  background: #f3f6f6;
+  opacity: 0;
+  z-index: 10;
+}
+#wDialog {
+  position: absolute;
+  left: 456px;
+  top: 84px;
+  width: 1008px;
+  height: 912px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20);
+  background: #f3f6f6;
+  opacity: 0;
+  z-index: 10;
+}
+
+.hdr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 72px;
+  display: block;
+}
+.hdr-light {
+  --hdr-bg: #F3F6F6;
+  --hdr-ink: #172628;
+  --hdr-line: #D6DFDF;
+}
+.hdr-dark {
+  --hdr-bg: #191E20;
+  --hdr-ink: #F1F6F5;
+  --hdr-line: #404B4E;
+}
+#sHdrDark { opacity: 0; }
+
+#sLight, #sDark, #sMenu, #sToolsOk {
+  position: absolute;
+  left: 0;
+  top: 72px;
+  width: 1104px;
+  height: 896px;
+}
+#sDark, #sMenu, #sToolsOk { opacity: 0; }
+
+#sBorderLight, #sBorderDark, #wBorderLight {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid #d6dfdf;
+  pointer-events: none;
+  z-index: 20;
+  box-sizing: border-box;
+}
+#sBorderDark {
+  border-color: #404b4e;
+  opacity: 0;
+}
+
+#wLight {
+  position: absolute;
+  left: 0;
+  top: 72px;
+  width: 1008px;
+  height: 840px;
+}
+#wFieldOverlay {
+  position: absolute;
+  left: 0;
+  top: 72px;
+  width: 1008px;
+  height: 840px;
+  display: none;
+  z-index: 5;
+}
+#wConnectOk {
+  position: absolute;
+  left: 0;
+  top: 72px;
+  width: 1008px;
+  height: 840px;
+  opacity: 0;
+  z-index: 6;
+}
+
+#hiLayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 20;
+}
+.hi { position: absolute; }
+
+#ringLayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 25;
+}
+
+#cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 60px;
+  transform-origin: 4px 4px;
+  z-index: 30;
+}

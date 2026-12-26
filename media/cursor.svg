@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="60" viewBox="0 0 24 30">
+<title>FancyADBMirror — указатель, точка нажатия 4 × 4 пикселя</title>
+<path fill="#102528" opacity=".23" transform="translate(.8 1.2)" d="M2 2V24L8 18.5L12 28L17 26L12.8 16.5H21Z"/>
+<path fill="#fff" stroke="#102528" stroke-width="1.5" stroke-linejoin="round" d="M2 2V24L8 18.5L12 28L17 26L12.8 16.5H21Z"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 960 540">
+<title>FancyADBMirror — фон и заголовок для ролика</title>
+<defs>
+<filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="960" height="540" fill="#D4E5E2"/>
+<rect x="156" y="33" width="648" height="492" rx="9" fill="#173C3B" opacity=".19" filter="url(#shadow)"/>
+<rect x="155.5" y="23.5" width="649" height="493" rx="9" fill="#f3f6f6" stroke="#9EB8B4"/>
+<g transform="translate(168 33) scale(.56)" fill="none" stroke-width="2.8" stroke-linecap="round">
+<path stroke="#006B64" d="M6 3h6q3 0 3 3v16q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM7 7h4"/>
+<path stroke="#506265" d="M20 7h6q3 0 3 3v16q0 3-3 3h-6q-3 0-3-3V10q0-3 3-3ZM21 25h4"/>
+</g>
+<text x="193" y="47" fill="#172628" font-family="Segoe UI" font-size="13" font-weight="600">FancyADBMirror</text>
+<path fill="none" stroke="#172628" stroke-width="1" d="M684 42.5h10M730.5 37.5h9v9h-9ZM776.5 37.5l9 9m-9 0 9-9"/>
+</svg>

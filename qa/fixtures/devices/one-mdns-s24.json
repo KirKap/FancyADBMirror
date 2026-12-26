@@ -1,0 +1,19 @@
+{
+    "ScrcpyMode":  "run",
+    "Devices":  [
+                    {
+                        "Serial":  "adb-QA1234._adb-tls-connect._tcp",
+                        "State":  "device",
+                        "Model":  "Galaxy_S24",
+                        "BatteryLevel":  57,
+                        "BatteryStatus":  3,
+                        "Props":  {
+                                      "ro.product.marketname":  "Galaxy S24",
+                                      "ro.product.model":  "SM-S921B",
+                                      "ro.product.brand":  "samsung",
+                                      "ro.product.manufacturer":  "samsung",
+                                      "ro.product.name":  "e1q"
+                                  }
+                    }
+                ]
+}

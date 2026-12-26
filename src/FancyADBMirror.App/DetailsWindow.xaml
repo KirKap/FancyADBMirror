@@ -1,0 +1,25 @@
+<Window x:Class="FancyADBMirror.App.DetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Подробности" Width="560" Height="380" MinWidth="380" MinHeight="260" ResizeMode="CanResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" Background="{DynamicResource WindowBg}"
+        FontFamily="{StaticResource UiFont}" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+    <Grid x:Name="Root" Background="{DynamicResource WindowBg}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="HeadingText" Grid.Row="0" Margin="24,20,24,10" Style="{StaticResource TextSubheading}"/>
+        <TextBox x:Name="DetailBox" Grid.Row="1" Margin="24,0,24,0" IsReadOnly="True" IsReadOnlyCaretVisible="True" AcceptsReturn="True"
+                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                 FontFamily="{StaticResource MonoFont}" FontSize="13" Foreground="{DynamicResource TextPrimary}"
+                 Background="{DynamicResource SurfaceBg}" BorderBrush="{DynamicResource InputBorder}" BorderThickness="1"
+                 Padding="10,8,10,8" SelectionBrush="{DynamicResource Accent}" CaretBrush="{DynamicResource TextPrimary}"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,16,24,20">
+            <Button x:Name="CopyButton" Style="{StaticResource SecondaryButtonStyle}" MinWidth="116" Click="Copy_Click"/>
+            <Button x:Name="CloseButton" Style="{StaticResource PrimaryButtonStyle}" MinWidth="104" Margin="12,0,0,0" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

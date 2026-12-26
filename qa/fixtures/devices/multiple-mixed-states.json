@@ -1,0 +1,71 @@
+{
+  "ScrcpyMode": "run",
+  "Devices": [
+    {
+      "Serial": "3A021FDE010042",
+      "State": "device",
+      "Model": "Pixel_8",
+      "BatteryLevel": 80,
+      "BatteryStatus": 3,
+      "Props": {
+        "ro.product.marketname": "Pixel 8",
+        "ro.product.model": "Pixel 8",
+        "ro.product.brand": "Google",
+        "ro.product.manufacturer": "Google",
+        "ro.product.name": "husky"
+      }
+    },
+    {
+      "Serial": "adb-QA1234._adb-tls-connect._tcp",
+      "State": "device",
+      "Model": "Galaxy_S24",
+      "BatteryLevel": 57,
+      "BatteryStatus": 3,
+      "Props": {
+        "ro.product.marketname": "Galaxy S24",
+        "ro.product.model": "SM-S921B",
+        "ro.product.brand": "samsung",
+        "ro.product.manufacturer": "samsung",
+        "ro.product.name": "e1q"
+      }
+    },
+    {
+      "Serial": "192.168.1.24:37851",
+      "State": "device",
+      "Model": "Galaxy_Tab_S9",
+      "BatteryLevel": 45,
+      "BatteryStatus": 3,
+      "Props": {
+        "ro.product.marketname": "Galaxy Tab S9",
+        "ro.product.model": "SM-X710",
+        "ro.product.brand": "samsung",
+        "ro.product.manufacturer": "samsung",
+        "ro.product.name": "gta9"
+      }
+    },
+    {
+      "Serial": "R58M1234XYZ",
+      "State": "unauthorized",
+      "Model": "Pixel_8",
+      "Props": {
+        "ro.product.marketname": "Pixel 8",
+        "ro.product.model": "Pixel 8",
+        "ro.product.brand": "Google",
+        "ro.product.manufacturer": "Google",
+        "ro.product.name": "husky"
+      }
+    },
+    {
+      "Serial": "adb-QA9999._adb-tls-connect._tcp",
+      "State": "offline",
+      "Model": "Galaxy_S24",
+      "Props": {
+        "ro.product.marketname": "Galaxy S24",
+        "ro.product.model": "SM-S921B",
+        "ro.product.brand": "samsung",
+        "ro.product.manufacturer": "samsung",
+        "ro.product.name": "e1q"
+      }
+    }
+  ]
+}

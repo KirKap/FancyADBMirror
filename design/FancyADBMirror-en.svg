@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="9480" viewBox="0 0 1400 9480">
+<title>FancyADBMirror. Window client areas at 100% scaling</title>
+<style>
+svg{font:14px "Segoe UI",sans-serif}
+.day{--bg:#f3f6f6;--panel:#fff;--line:#d6dfdf;--edge:#778687;--ink:#172628;--muted:#506265;--accent:#006b64;--on:#fff;--sel:#d9efeb;--ok:#216b40;--warn:#855100;--off:#e1ebea}
+.night{--bg:#191e20;--panel:#232a2d;--line:#404b4e;--edge:#869698;--ink:#f1f6f5;--muted:#b7c6c7;--accent:#71ded0;--on:#102a28;--sel:#183f3c;--ok:#8ed6a6;--warn:#f4c477;--off:#364447}
+text{fill:var(--ink,#172628)}.bg{fill:var(--bg)}.surface{fill:var(--panel);stroke:var(--line)}.field{fill:var(--panel);stroke:var(--edge)}.line{stroke:var(--line)}.sel{fill:var(--sel)}.off{fill:var(--off)}
+.accent{fill:var(--accent);color:var(--accent)}.on{fill:var(--on);color:var(--on)}.muted{fill:var(--muted);color:var(--muted)}.ok{fill:var(--ok);color:var(--ok)}.warn{fill:var(--warn);color:var(--warn)}
+.bold,.h,.title,.label{font-weight:600}.h{font-size:24px}.title{font-size:18px}.small{font-size:13px}.mono{font:13px Consolas,monospace}.label{font-size:15px}.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.focus{fill:none;stroke:var(--accent);stroke-width:2}
+</style>
+<defs>
+<g id="phone" class="i"><rect x="4" y="1" width="14" height="22" rx="3"/><path d="M9 4h4M10 20h2"/></g>
+<g id="product-mark" fill="none" stroke-width="2" stroke-linecap="round"><g stroke="var(--accent)"><rect x="3" y="3" width="12" height="22" rx="3"/><path d="M7 6h4"/></g><g stroke="var(--muted)"><rect x="17" y="7" width="12" height="22" rx="3"/><path d="M21 26h4"/></g></g>
+<path id="refresh" class="i" d="M17 8a7.3 7.3 0 1 0 0 5M17 3v5h-5"/>
+<g id="gear" class="i"><path d="M8 2h4l.7 2 2 .9 2-.4 1.8 3.3-1.5 1.6v2l1.3 1.6-2 3.2-2-.5-1.8 1-.6 2H8l-.6-2-2-1-2 .5L1.5 13 3 11.4v-2L1.5 7.8l2-3.3 2 .4 1.8-.9Z"/><circle cx="10" cy="10.3" r="3"/></g>
+<path id="wifi" class="i" d="M1 6q9-8 18 0M4 9q6-5.5 12 0M7 12q3-3 6 0M10 15v.5"/>
+<path id="usb" class="i" d="M7 2v4m6-4v4M5 6h10v4a5 5 0 0 1-10 0ZM10 15v3"/>
+<path id="tick" class="i" d="M2 9l4 4 9-10"/>
+<g id="key" class="i"><circle cx="11" cy="6" r="4"/><path d="M8 9l-6 6m2-2 2 2"/></g>
+<path id="down" class="i" d="M1 3l5 5 5-5"/>
+<g id="globe" class="i"><circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.8" ry="8.5"/><path d="M2 10h16"/></g>
+<g id="main">
+<rect class="bg" width="648" height="456"/>
+<text x="24" y="46" class="h">Device</text>
+<use xlink:href="#refresh" x="460" y="28" class="muted"/><use xlink:href="#gear" x="592" y="28" class="muted"/>
+<use xlink:href="#globe" x="500" y="28" class="accent"/><text x="527" y="43" class="bold">EN</text><use xlink:href="#down" x="554" y="33" class="muted"/>
+<rect class="surface" x="24.5" y="72.5" width="599" height="227" rx="8"/>
+<text x="374" y="318" class="muted small">Display</text>
+<text x="374" y="348">Up to 1080 px, 60 fps, 8 Mbps</text>
+<g class="muted"><path d="M612 338l5 5-5 5" class="i"/></g>
+<path class="line" d="M0 368.5h648"/>
+</g>
+<g id="mode-base">
+<rect x="24.5" y="325.5" width="327" height="35" rx="5" class="surface"/>
+<text x="106" y="348" text-anchor="middle">With control</text>
+<text x="270" y="348" text-anchor="middle">View only</text>
+</g>
+<g id="control"><use xlink:href="#mode-base"/>
+<rect x="24.5" y="325.5" width="163" height="35" rx="5" class="sel" stroke="var(--accent)"/>
+<use xlink:href="#tick" x="48" y="335" class="accent"/><text x="115" y="348" text-anchor="middle" class="bold accent">With control</text></g>
+<g id="view"><use xlink:href="#mode-base"/>
+<rect x="188.5" y="325.5" width="163" height="35" rx="5" class="sel" stroke="var(--accent)"/>
+<use xlink:href="#tick" x="222" y="335" class="accent"/><text x="280" y="348" text-anchor="middle" class="bold accent">View only</text></g>
+<text id="mode-title" x="24" y="318" class="small muted">Session mode</text>
+<g id="hint"><text x="24" y="417" class="muted">The screen will open in a separate window</text></g>
+<g id="start"><path d="M470 405l11 7-11 7Z"/><text x="494" y="417" class="bold" style="fill:inherit">Open screen</text></g>
+<g id="empty">
+<use xlink:href="#main"/><use xlink:href="#mode-title"/><use xlink:href="#control"/><use xlink:href="#product-mark" transform="translate(56 151) scale(2)"/>
+<rect class="surface" x="244.5" y="20.5" width="199" height="35" rx="4"/>
+<path d="M260 38h12m-6-6v12" class="focus" stroke-linecap="round"/>
+<text x="284" y="43">Connect via Wi-Fi</text>
+<text x="144" y="131" class="title">Connect your phone</text>
+<text x="144" y="159"><tspan class="bold">USB. </tspan>Enable USB debugging in Developer options.</text>
+<text x="144" y="179">Connect a USB data cable and allow debugging</text><text x="144" y="199">on your phone.</text>
+<text x="144" y="227"><tspan class="bold">Wi-Fi. </tspan>On Android 11 or later, enable Wireless debugging</text><text x="144" y="247">and select “Connect via Wi-Fi”.</text>
+<use xlink:href="#hint"/><rect x="440" y="392" width="184" height="40" rx="4" class="off"/><use xlink:href="#start" class="muted"/>
+</g>
+<g id="occupied">
+<use xlink:href="#main"/>
+<rect class="off" x="244" y="20" width="200" height="36" rx="4"/>
+<g class="muted"><rect x="259" y="37" width="14" height="11" rx="2" class="i"/><path d="M262 37v-3a4 4 0 0 1 8 0v3" class="i"/></g>
+<text x="284" y="43" class="muted">Connect via Wi-Fi</text>
+<text x="128" y="132" class="h">Pixel 8</text>
+<path class="line" d="M48 192.5h552"/>
+<text x="48" y="232" class="bold">Only one phone can be connected at a time</text>
+</g>
+<g id="usb-panel"><use xlink:href="#occupied"/>
+<use xlink:href="#usb" x="126" y="145" class="muted"/><text x="152" y="160">USB</text><text x="200" y="160" class="mono muted">3A021FDE010042</text>
+<text x="48" y="257" class="muted">Unplug the USB cable to switch devices or connect via Wi-Fi.</text>
+</g>
+<g id="connected">
+<use xlink:href="#mode-title"/>
+<use xlink:href="#phone" transform="translate(54 104) scale(2.5)" class="accent"/>
+<use xlink:href="#tick" x="478" y="125" class="ok"/><text x="503" y="138" class="ok bold">Connected</text>
+<use xlink:href="#hint"/><rect x="440" y="392" width="184" height="40" rx="4" class="accent"/><use xlink:href="#start" class="on"/>
+</g>
+<g id="cell" fill="currentColor">
+<rect x="0.75" y="0.75" width="22.5" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="25" y="4" width="2" height="6" rx="1"/>
+</g>
+<g id="drain" transform="translate(408 148)">
+<use xlink:href="#cell" class="muted"/><rect x="3" y="3" width="18" height="8" rx="1" class="muted"/>
+<text x="35" y="12" class="bold">100%</text><text x="192" y="12" text-anchor="end" class="small muted">Discharging</text></g>
+<g id="charging" transform="translate(408 148)">
+<use xlink:href="#cell" class="ok"/><rect x="3" y="3" width="12" height="8" rx="1" class="ok"/>
+<text x="35" y="12" class="bold">68%</text><path d="M117 -1l-8 10h5l-1 6 8-10h-5Z" class="ok"/><text x="192" y="12" text-anchor="end" class="small ok">Charging</text></g>
+<g id="low" transform="translate(408 148)">
+<use xlink:href="#cell" class="warn"/><rect x="3" y="3" width="2" height="8" rx="1" class="warn"/>
+<text x="35" y="12" class="bold warn">12%</text><text x="192" y="12" text-anchor="end" class="small warn">Low battery</text></g>
+<g id="full" transform="translate(408 148)">
+<use xlink:href="#cell" class="ok"/><rect x="3" y="3" width="18" height="8" rx="1" class="ok"/>
+<text x="35" y="12" class="bold">100%</text><text x="192" y="12" text-anchor="end" class="small ok">Full</text></g>
+<g id="idle" transform="translate(408 148)">
+<use xlink:href="#cell" class="muted"/><rect x="3" y="3" width="14" height="8" rx="1" class="muted"/>
+<text x="35" y="12" class="bold">80%</text><text x="192" y="12" text-anchor="end" class="small muted">Not charging</text></g>
+<g id="unknown" transform="translate(408 148)">
+<use xlink:href="#cell" class="muted"/><text x="12" y="11" class="muted bold" text-anchor="middle" font-size="11">?</text>
+<text x="192" y="12" class="small muted" text-anchor="end">Battery data unavailable</text></g>
+<g id="ready"><use xlink:href="#usb-panel"/><use xlink:href="#connected"/><use xlink:href="#control"/><use xlink:href="#drain"/></g>
+<g id="view-ready"><use xlink:href="#usb-panel"/><use xlink:href="#connected"/><use xlink:href="#view"/><use xlink:href="#drain"/></g>
+<g id="showing">
+<text x="24" y="318" class="small muted">Next session</text>
+<use xlink:href="#product-mark" transform="translate(48 102) scale(2)"/>
+<use xlink:href="#tick" x="459" y="125" class="ok"/><text x="484" y="138" class="ok bold">Screen open</text>
+<rect x="440.5" y="392.5" width="183" height="39" rx="4" class="field"/><rect x="502" y="406" width="12" height="12" rx="2" class="muted"/><text x="528" y="417" class="bold">Stop</text>
+</g>
+<g id="now-control"><use xlink:href="#showing"/>
+<text x="24" y="407" class="bold">Now: With control</text><text x="24" y="427" class="muted small">Use your mouse and keyboard to control the phone.</text></g>
+<g id="now-view"><use xlink:href="#showing"/>
+<text x="24" y="407" class="bold">Now: View only</text><text x="24" y="427" class="muted small">Use the phone’s touchscreen to control it.</text></g>
+<g id="live"><use xlink:href="#usb-panel"/><use xlink:href="#now-control"/><use xlink:href="#control"/><use xlink:href="#charging"/></g>
+<g id="view-live"><use xlink:href="#usb-panel"/><use xlink:href="#now-view"/><use xlink:href="#view"/><use xlink:href="#unknown"/></g>
+<g id="next-view"><use xlink:href="#usb-panel"/><use xlink:href="#now-control"/><use xlink:href="#view"/><use xlink:href="#charging"/></g>
+<g id="next-control"><use xlink:href="#usb-panel"/><use xlink:href="#now-view"/><use xlink:href="#control"/><use xlink:href="#low"/></g>
+<g id="wifi-panel"><use xlink:href="#occupied"/>
+<use xlink:href="#wifi" x="126" y="146" class="muted"/><text x="152" y="160">Wi-Fi</text><text x="200" y="160" class="mono muted">192.168.1.24:37851</text>
+<text x="48" y="257" class="muted">Disconnect this phone to switch devices.</text>
+<rect x="431.5" y="222.5" width="168" height="35" rx="4" class="field"/><text x="516" y="245" text-anchor="middle">Disconnect phone</text>
+</g>
+<g id="wifi-ready"><use xlink:href="#wifi-panel"/><use xlink:href="#connected"/><use xlink:href="#control"/><use xlink:href="#idle"/></g>
+<g id="wifi-live"><use xlink:href="#wifi-panel"/><use xlink:href="#now-control"/><use xlink:href="#control"/><use xlink:href="#full"/></g>
+<g id="language">
+<use xlink:href="#empty"/>
+<rect x="490" y="20" width="86" height="36" rx="4" class="focus"/>
+<rect x="394" y="62" width="182" height="104" rx="8" fill="var(--ink)" opacity=".10"/>
+<rect x="394.5" y="59.5" width="181" height="103" rx="8" class="field"/>
+<rect x="400" y="113" width="170" height="44" rx="4" class="sel"/>
+<use xlink:href="#tick" x="412" y="127" class="accent"/>
+<text x="440" y="92">Русский</text>
+<text x="440" y="140" class="bold">English</text>
+</g>
+<g id="cancel"><rect width="96" height="36" rx="4" class="surface"/><text x="48" y="23" text-anchor="middle">Cancel</text></g>
+<g id="wireless">
+<rect width="504" height="420" class="bg"/>
+<text x="24" y="35">Connect your phone and computer to the same Wi-Fi network.</text>
+<text x="24" y="55">On your phone, open Developer options and turn on</text>
+<text x="24" y="75">Wireless debugging.</text>
+<text x="24" y="113" class="bold">Pairing</text><text x="106" y="113" class="bold">Connection</text>
+<path class="line" d="M24 126.5h456M0 344.5h504"/>
+<text x="24" y="209">IP address</text><rect x="24.5" y="217.5" width="279" height="35" rx="4" class="field"/>
+<text x="36" y="240" class="mono">192.168.1.24</text><rect x="316.5" y="217.5" width="163" height="35" rx="4" class="field"/>
+<use xlink:href="#cancel" x="384" y="360"/>
+</g>
+<g id="pair">
+<use xlink:href="#wireless"/><rect x="24" y="125" width="46" height="2" class="accent"/>
+<text x="24" y="153">On your phone, tap “Pair device with pairing code”.</text>
+<text x="24" y="173">Keep the pairing code window open.</text>
+<text x="316" y="209">Pairing port</text><text x="328" y="240" class="mono">41289</text>
+<text x="24" y="279">Six-digit code</text><rect x="24" y="287" width="152" height="36" rx="4" class="field"/>
+<text x="36" y="310" class="mono">042618</text>
+<text x="196" y="297" class="small muted">Already paired?</text><text x="196" y="316" class="accent small">Go to connection</text>
+<rect x="166" y="360" width="206" height="36" rx="4" class="accent"/><text x="269" y="383" text-anchor="middle" class="bold on">Pair device</text>
+</g>
+<g id="connect">
+<use xlink:href="#wireless"/><rect x="106" y="125" width="78" height="2" class="accent"/>
+<text x="24" y="153">Go back to the main Wireless debugging screen.</text>
+<text x="24" y="173">Enter the port shown under “IP address &amp; Port”.</text>
+<text x="316" y="209">Connection port</text><rect x="313" y="214" width="170" height="42" rx="7" class="focus"/><path d="M328 226v18" stroke="var(--ink)"/>
+<text x="24" y="279" class="muted small">The connection port may differ from the pairing port.</text>
+<use xlink:href="#tick" x="24" y="300" class="ok"/><text x="48" y="313" class="ok">Pairing successful</text>
+<rect x="240" y="360" width="132" height="36" rx="4" class="off"/><text x="306" y="383" text-anchor="middle" class="bold muted">Connect</text>
+</g>
+<g id="appearance">
+<text x="24" y="411">Theme</text>
+<rect x="72.5" y="388.5" width="171" height="35" rx="4" class="field"/>
+<text x="84" y="411">System</text><use xlink:href="#down" x="219" y="401" class="muted"/>
+<text x="72" y="441" class="small muted">Applies immediately</text>
+</g>
+<g id="theme-menu">
+<rect x="69" y="385" width="178" height="42" rx="7" class="focus"/>
+<rect x="72.5" y="239.5" width="171" height="141" rx="7" class="field"/>
+<rect x="77" y="244" width="162" height="44" rx="4" class="sel"/>
+<use xlink:href="#tick" x="87" y="258" class="accent"/>
+<text x="115" y="271" class="bold">System</text><text x="115" y="315">Light</text><text x="115" y="359">Dark</text>
+</g>
+<g id="theme-open"><use xlink:href="#quality"/><use xlink:href="#theme-menu"/></g>
+<g id="theme-selected"><use xlink:href="#quality"/><rect x="78" y="393" width="134" height="26" fill="var(--panel)"/>
+<text x="84" y="411">Light</text>
+</g>
+<g id="settings">
+<rect width="552" height="448" class="bg"/>
+<use xlink:href="#appearance"/>
+<text x="24" y="36" class="bold">Display and control</text><text x="195" y="36" class="bold">Tools</text><text x="265" y="36" class="bold">Window and tray</text>
+<path d="M24 50.5h504M0 372.5h552" class="line"/>
+<use xlink:href="#cancel" x="432" y="388"/>
+<rect x="292" y="388" width="128" height="36" rx="4" class="accent"/><text x="356" y="411" text-anchor="middle" class="bold on">Save</text>
+</g>
+<g id="combo"><rect x="332.5" y=".5" width="195" height="35" rx="4" class="field"/><use xlink:href="#down" x="503" y="13" class="muted"/></g>
+<g id="quality">
+<use xlink:href="#settings"/><rect class="accent" x="24" y="49" width="130" height="2"/>
+<use xlink:href="#combo" y="72"/><use xlink:href="#combo" y="124"/><use xlink:href="#combo" y="176"/>
+<text x="24" y="95">Longest side</text><text x="344" y="95">1080 px</text>
+<text x="24" y="147">Frame rate</text><text x="344" y="147">60 fps</text>
+<text x="24" y="199">Video bitrate</text><text x="344" y="199">8 Mbps</text>
+<text x="24" y="231" class="small muted">If you notice lag, try reducing the image size first.</text>
+<path class="line" d="M24 264.5h504"/>
+<text x="24" y="292" class="bold">Phone control</text>
+<text x="24" y="314" class="muted">Choose a session mode below the device in the main window.</text>
+<text x="24" y="349" class="small muted">Display settings apply the next time you open the screen.</text>
+</g>
+<g id="file">
+<rect x="24.5" y=".5" width="395" height="35" rx="4" class="field"/><rect x="432.5" y=".5" width="95" height="35" rx="4" class="surface"/><text x="480" y="23" text-anchor="middle">Browse…</text>
+</g>
+<g id="tools">
+<use xlink:href="#settings"/><rect class="accent" x="195" y="49" width="34" height="2"/>
+<text class="bold" x="24" y="90">ADB (adb.exe)</text><use xlink:href="#file" y="100"/>
+<text x="36" y="123" class="mono">C:\Android\platform-tools\adb.exe</text>
+<use xlink:href="#tick" x="24" y="145" class="ok"/><text x="48" y="158" class="small ok">ADB 1.0.41</text>
+<text class="bold" x="24" y="200">scrcpy (scrcpy.exe)</text><use xlink:href="#file" y="210"/>
+<text x="36" y="233" class="muted">Detect automatically</text>
+<g stroke="var(--error)" fill="none" stroke-width="1.5"><circle cx="32" cy="263" r="7"/><path d="M32 259v5m0 2v1"/></g>
+<text x="48" y="268" class="small" style="fill:var(--error)">File not found. Enter the path to scrcpy.exe.</text>
+<rect x="24.5" y="300.5" width="152" height="35" rx="4" class="surface"/><text x="100" y="323" text-anchor="middle">Check paths</text>
+</g>
+<g id="window-options">
+<use xlink:href="#settings"/><rect class="accent" x="265" y="49" width="112" height="2"/>
+<text x="24" y="94" class="title">When I close the main window</text>
+<circle cx="35" cy="135" r="9" class="field"/><text x="58" y="140" class="bold">Minimize to tray</text>
+<text x="58" y="161" class="small muted">The app stays in the notification area.</text>
+<text x="58" y="180" class="small muted">Your screen session continues.</text>
+<circle cx="35" cy="217" r="9" class="field"/><text x="58" y="222" class="bold">Exit the app</text>
+<text x="58" y="243" class="small muted">You’ll be asked to confirm if a session is active.</text>
+<path class="line" d="M24 272.5h504"/>
+<text x="24" y="304" class="bold">Tray icon</text>
+<text x="24" y="328" class="small muted">Double-click the icon to restore the window in its previous position.</text>
+<text x="24" y="348" class="small muted">Right-click to open the menu.</text>
+</g>
+<g id="radio"><circle r="10" class="accent"/><circle r="4" fill="var(--panel)"/></g>
+<g id="tray-menu">
+<rect width="552" height="264" fill="var(--off)"/>
+<g transform="translate(261 124)" style="--ink:#000;font:400 12px 'Segoe UI',sans-serif">
+<rect width="175" height="81" rx="4" fill="#f9f9f9"/>
+<text x="38" y="17">Open window</text><text x="38" y="40">Settings</text>
+<path stroke="#dedede" d="M9 51.5h157"/><text x="38" y="71">Exit</text>
+</g>
+<rect y="216" width="552" height="48" fill="var(--bar)"/>
+<g transform="translate(406 232)" fill="none" stroke="var(--tray)"><rect x=".5" y="1.5" width="6" height="11" rx="1.25"/><rect x="9.5" y="3.5" width="6" height="11" rx="1.25"/><path d="M2 3.5h3M11 12.5h3"/></g>
+</g>
+<g id="set">
+<use xlink:href="#ready" y="72"/><use xlink:href="#empty" y="584"/><use xlink:href="#live" y="1096"/>
+<use xlink:href="#pair" x="72" y="1608"/><use xlink:href="#connect" x="72" y="2084"/>
+<use xlink:href="#quality" x="48" y="2560"/><use xlink:href="#tools" x="48" y="3064"/>
+<use xlink:href="#wifi-ready" y="3568"/><use xlink:href="#wifi-live" y="4080"/><use xlink:href="#language" y="4592"/>
+<use xlink:href="#view-ready" y="5104"/><use xlink:href="#view-live" y="5616"/>
+<use xlink:href="#next-view" y="6128"/><use xlink:href="#next-control" y="6640"/>
+<use xlink:href="#theme-open" x="48" y="7152"/>
+<use xlink:href="#window-options" x="48" y="8152"/><use xlink:href="#radio" x="83" y="8369"/>
+<use xlink:href="#window-options" x="48" y="8656"/><use xlink:href="#radio" x="83" y="8791"/>
+</g>
+</defs>
+<rect width="1400" height="9480" fill="#c7d3d4"/>
+<use xlink:href="#tray-menu" x="84" y="9160" class="day" style="--bar:#f3f3f3;--tray:#202020"/>
+<use xlink:href="#tray-menu" x="764" y="9160" class="night" style="--bar:#2b2b2b;--tray:#fff"/>
+<use xlink:href="#theme-selected" x="84" y="7656" class="day"/>
+<g class="night"><use xlink:href="#quality" x="764" y="7656"/><rect x="842" y="8049" width="134" height="26" fill="var(--panel)"/><text x="848" y="8067">Dark</text></g>
+<g class="label" text-anchor="middle">
+<text x="360" y="46">01   USB / Light theme / 648 × 456</text><text x="1040" y="46">01   USB / Dark theme / 648 × 456</text>
+<text x="700" y="563">02   First launch / 648 × 456</text>
+<text x="700" y="1075">03   USB / Active session / 648 × 456</text>
+<text x="700" y="1587">04   Connect via Wi-Fi / Pairing / 504 × 420</text>
+<text x="700" y="2063">05   Connect via Wi-Fi / Connection / 504 × 420</text>
+<text x="700" y="2539">06   Settings / Display and control / 552 × 448</text>
+<text x="700" y="3043">07   Settings / Tools / 552 × 448</text>
+<text x="700" y="3547">08   Wi-Fi / Phone connected / 648 × 456</text>
+<text x="700" y="4059">09   Wi-Fi / Active session / 648 × 456</text>
+<text x="700" y="4571">10   Language menu / 648 × 456</text>
+<text x="700" y="5083">11   View only / Before launch / 648 × 456</text>
+<text x="700" y="5595">12   View only / Active session / 648 × 456</text>
+<text x="700" y="6107">13   With control now / View only next session</text>
+<text x="700" y="6619">14   View only now / With control next session</text>
+<text x="700" y="7131">15   Theme menu / System</text>
+<text x="700" y="7635">16   Selected theme / Light and Dark</text>
+<text x="700" y="8131">17   Window and tray / Exit the app</text>
+<text x="700" y="8635">18   Window and tray / Minimize to tray</text>
+<text x="700" y="9139">19   Tray icon menu</text>
+</g>
+<use xlink:href="#set" x="36" class="day" style="--error:#ad292e"/>
+<use xlink:href="#set" x="716" class="night" style="--error:#ffaaa6"/>
+</svg>

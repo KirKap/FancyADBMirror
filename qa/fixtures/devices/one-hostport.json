@@ -1,0 +1,19 @@
+{
+  "ScrcpyMode": "run",
+  "Devices": [
+    {
+      "Serial": "192.168.1.24:37851",
+      "State": "device",
+      "Model": "Galaxy_Tab_S9",
+      "BatteryLevel": 45,
+      "BatteryStatus": 3,
+      "Props": {
+        "ro.product.marketname": "Galaxy Tab S9",
+        "ro.product.model": "SM-X710",
+        "ro.product.brand": "samsung",
+        "ro.product.manufacturer": "samsung",
+        "ro.product.name": "gta9"
+      }
+    }
+  ]
+}

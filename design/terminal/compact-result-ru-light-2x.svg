@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="500" viewBox="0 0 480 500" lang="ru">
+<style>text{font-family:'Segoe UI Variable Text','Segoe UI',sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect x="0" y="0" width="480" height="500" rx="0" fill="#F3F6F6"/>
+<text x="16" y="38" font-size="16" fill="#172628" font-weight="600" text-anchor="start" class="ui">Pixel 8</text>
+<path transform="translate(88 24) scale(0.9)" d="M1 7Q10 -1 19 7M4 10Q10 4.5 16 10M7 13Q10 10 13 13M10 16V16.3" fill="none" stroke="#506265" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112" y="38" font-size="14" fill="#172628" font-weight="400" text-anchor="start" class="ui">Wi-Fi</text>
+<text x="161" y="38" font-size="13" fill="#506265" font-weight="400" text-anchor="start" class="mono">192.168.1.24:37851</text>
+<path transform="translate(349 24) scale(0.9)" d="M3 10L8 15L17 5" fill="none" stroke="#216B40" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464" y="38" font-size="14" fill="#216B40" font-weight="600" text-anchor="end" class="ui">Подключено</text>
+<rect x="16" y="84" width="448" height="1" rx="0" fill="#D6DFDF"/>
+<text x="20" y="73" font-size="14" fill="#006B64" font-weight="600" text-anchor="start" class="ui">Вывод</text>
+<text x="108" y="73" font-size="14" fill="#506265" font-weight="600" text-anchor="start" class="ui">Сохранённые (9)</text>
+<rect x="16" y="82" width="58" height="3" rx="1" fill="#006B64"/>
+<rect x="16.5" y="96.5" width="447" height="283" rx="8" fill="#FFFFFF" stroke="#D6DFDF" stroke-width="1"/>
+<text x="32" y="127" font-size="14" fill="#006B64" font-weight="700" text-anchor="start" class="mono">$</text>
+<text x="52" y="127" font-size="14" fill="#172628" font-weight="700" text-anchor="start" class="mono">wm size</text>
+<text x="32" y="152" font-size="14" fill="#172628" font-weight="400" text-anchor="start" class="mono">Physical size: 1080x2400</text>
+<path transform="translate(32 164) scale(0.8)" d="M3 10L8 15L17 5" fill="none" stroke="#216B40" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="177" font-size="13" fill="#216B40" font-weight="600" text-anchor="start" class="ui">Код завершения: 0</text>
+<text x="448" y="177" font-size="13" fill="#506265" font-weight="400" text-anchor="end" class="ui">0,08 с</text>
+<rect x="32" y="194" width="416" height="1" rx="0" fill="#D6DFDF"/>
+<text x="32" y="222" font-size="14" fill="#006B64" font-weight="700" text-anchor="start" class="mono">$</text>
+<text x="52" y="222" font-size="14" fill="#172628" font-weight="700" text-anchor="start" class="mono">getprop ro.build.version.release</text>
+<text x="32" y="247" font-size="14" fill="#172628" font-weight="400" text-anchor="start" class="mono">15</text>
+<path transform="translate(32 259) scale(0.8)" d="M3 10L8 15L17 5" fill="none" stroke="#216B40" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="272" font-size="13" fill="#216B40" font-weight="600" text-anchor="start" class="ui">Код завершения: 0</text>
+<text x="448" y="272" font-size="13" fill="#506265" font-weight="400" text-anchor="end" class="ui">0,12 с</text>
+<rect x="32" y="289" width="416" height="1" rx="0" fill="#D6DFDF"/>
+<text x="32" y="317" font-size="14" fill="#006B64" font-weight="700" text-anchor="start" class="mono">$</text>
+<text x="52" y="317" font-size="14" fill="#172628" font-weight="700" text-anchor="start" class="mono">wmx size</text>
+<text x="32" y="342" font-size="14" fill="#AD292E" font-weight="400" text-anchor="start" class="mono">stderr: /system/bin/sh: wmx: not found</text>
+<path transform="translate(32 354) scale(0.8)" d="M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M10 6V10.5M10 14V14.2" fill="none" stroke="#AD292E" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="54" y="367" font-size="13" fill="#AD292E" font-weight="600" text-anchor="start" class="ui">Код завершения: 127</text>
+<text x="448" y="367" font-size="13" fill="#506265" font-weight="400" text-anchor="end" class="ui">0,04 с</text>
+<text x="16" y="409" font-size="13" fill="#506265" font-weight="400" text-anchor="start" class="ui">Готово</text>
+<path transform="translate(330 394) scale(1)" d="M3 10h.3M10 10h.3M17 10h.3" fill="none" stroke="#506265" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(370 395) scale(0.85)" d="M2 9A8 8 0 1 1 4 15M2 4V9H7M10 5V10L13 12" fill="none" stroke="#506265" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="393" y="409" font-size="14" fill="#506265" font-weight="400" text-anchor="start" class="ui">История</text>
+<rect x="0" y="424" width="480" height="1" rx="0" fill="#D6DFDF"/>
+<rect x="17" y="441" width="314" height="38" rx="4" fill="#FFFFFF" stroke="#006B64" stroke-width="2"/>
+<text x="28" y="465" font-size="14" fill="#006B64" font-weight="700" text-anchor="start" class="mono">$</text>
+<text x="48" y="465" font-size="14" fill="#172628" font-weight="400" text-anchor="start" class="mono">dumpsys battery | head -n 8</text>
+<rect x="256" y="450" width="1" height="20" rx="0" fill="#172628"/>
+<rect x="288" y="449" width="1" height="22" rx="0" fill="#D6DFDF"/>
+<path transform="translate(300 450) scale(1)" d="M10 1.6L12.6 7L18.6 7.8L14.3 12L15.3 18L10 15.2L4.7 18L5.7 12L1.4 7.8L7.4 7Z" fill="none" stroke="#006B64" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="344" y="440" width="120" height="40" rx="4" fill="#006B64"/>
+<text x="404" y="465" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle" class="ui">Выполнить</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="500" viewBox="0 0 480 500" lang="ru">
+<style>text{font-family:'Segoe UI Variable Text','Segoe UI',sans-serif}.mono{font-family:Consolas,'Cascadia Mono',monospace}</style>
+<rect x="0" y="0" width="480" height="500" rx="0" fill="#191E20"/>
+<text x="16" y="38" font-size="16" fill="#F1F6F5" font-weight="600" text-anchor="start" class="ui">Pixel 8</text>
+<path transform="translate(88 24) scale(0.9)" d="M1 7Q10 -1 19 7M4 10Q10 4.5 16 10M7 13Q10 10 13 13M10 16V16.3" fill="none" stroke="#B7C6C7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="112" y="38" font-size="14" fill="#F1F6F5" font-weight="400" text-anchor="start" class="ui">Wi-Fi</text>
+<text x="161" y="38" font-size="13" fill="#B7C6C7" font-weight="400" text-anchor="start" class="mono">192.168.1.24:37851</text>
+<path transform="translate(349 24) scale(0.9)" d="M3 10L8 15L17 5" fill="none" stroke="#8ED6A6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="464" y="38" font-size="14" fill="#8ED6A6" font-weight="600" text-anchor="end" class="ui">Подключено</text>
+<rect x="16" y="84" width="448" height="1" rx="0" fill="#404B4E"/>
+<text x="20" y="73" font-size="14" fill="#B7C6C7" font-weight="600" text-anchor="start" class="ui">Вывод</text>
+<text x="108" y="73" font-size="14" fill="#71DED0" font-weight="600" text-anchor="start" class="ui">Сохранённые (9)</text>
+<rect x="104" y="82" width="121" height="3" rx="1" fill="#71DED0"/>
+<rect x="16.5" y="96.5" width="447" height="283" rx="8" fill="#232A2D" stroke="#404B4E" stroke-width="1"/>
+<text x="32" y="125" font-size="13" fill="#B7C6C7" font-weight="400" text-anchor="start" class="ui">Enter — вставить команду в поле ввода</text>
+<rect x="32" y="142" width="416" height="1" rx="0" fill="#404B4E"/>
+<text x="32" y="176" font-size="13" fill="#F1F6F5" font-weight="400" text-anchor="start" class="mono">wm size</text>
+<path transform="translate(424 163) scale(0.8)" d="M3 5H17M8 5V2.5H12V5M5 5L6 17H14L15 5M8.5 8V14M11.5 8V14" fill="none" stroke="#B7C6C7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="192" width="428" height="42" rx="4" fill="#183F3C"/>
+<rect x="22" y="191" width="432" height="44" rx="8" fill="none" stroke="#71DED0" stroke-width="2"/>
+<text x="32" y="218" font-size="13" fill="#F1F6F5" font-weight="400" text-anchor="start" class="mono">getprop ro.build.version.release</text>
+<path transform="translate(424 205) scale(0.8)" d="M3 5H17M8 5V2.5H12V5M5 5L6 17H14L15 5M8.5 8V14M11.5 8V14" fill="none" stroke="#B7C6C7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="260" font-size="13" fill="#F1F6F5" font-weight="400" text-anchor="start" class="mono">df -h /data</text>
+<path transform="translate(424 247) scale(0.8)" d="M3 5H17M8 5V2.5H12V5M5 5L6 17H14L15 5M8.5 8V14M11.5 8V14" fill="none" stroke="#B7C6C7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="302" font-size="13" fill="#F1F6F5" font-weight="400" text-anchor="start" class="mono">dumpsys battery</text>
+<path transform="translate(424 289) scale(0.8)" d="M3 5H17M8 5V2.5H12V5M5 5L6 17H14L15 5M8.5 8V14M11.5 8V14" fill="none" stroke="#B7C6C7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="344" font-size="13" fill="#F1F6F5" font-weight="400" text-anchor="start" class="mono">wm density</text>
+<path transform="translate(424 331) scale(0.8)" d="M3 5H17M8 5V2.5H12V5M5 5L6 17H14L15 5M8.5 8V14M11.5 8V14" fill="none" stroke="#B7C6C7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="456" y="152" width="4" height="134" rx="2" fill="#869698"/>
+<text x="16" y="409" font-size="13" fill="#B7C6C7" font-weight="400" text-anchor="start" class="ui">Готово</text>
+<path transform="translate(330 394) scale(1)" d="M3 10h.3M10 10h.3M17 10h.3" fill="none" stroke="#B7C6C7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path transform="translate(370 395) scale(0.85)" d="M2 9A8 8 0 1 1 4 15M2 4V9H7M10 5V10L13 12" fill="none" stroke="#B7C6C7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="393" y="409" font-size="14" fill="#B7C6C7" font-weight="400" text-anchor="start" class="ui">История</text>
+<rect x="0" y="424" width="480" height="1" rx="0" fill="#404B4E"/>
+<rect x="16.5" y="440.5" width="315" height="39" rx="4" fill="#232A2D" stroke="#869698" stroke-width="1"/>
+<text x="28" y="465" font-size="14" fill="#71DED0" font-weight="700" text-anchor="start" class="mono">$</text>
+<text x="48" y="465" font-size="14" fill="#B7C6C7" font-weight="400" text-anchor="start" class="ui">Введите команду…</text>
+<rect x="288" y="449" width="1" height="22" rx="0" fill="#404B4E"/>
+<path transform="translate(300 450) scale(1)" d="M10 1.6L12.6 7L18.6 7.8L14.3 12L15.3 18L10 15.2L4.7 18L5.7 12L1.4 7.8L7.4 7Z" fill="none" stroke="#869698" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="344" y="440" width="120" height="40" rx="4" fill="#364447"/>
+<text x="404" y="465" font-size="14" fill="#B7C6C7" font-weight="600" text-anchor="middle" class="ui">Выполнить</text>
+</svg>

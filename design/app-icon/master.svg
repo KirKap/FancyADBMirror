@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+<title>FancyADBMirror</title>
+<rect x="3" y="3" width="26" height="48" rx="7" fill="#005852"/>
+<rect x="6" y="6" width="20" height="42" rx="4" fill="#52E6CE"/>
+<rect x="11" y="10" width="10" height="3" rx="1.5" fill="#003A39"/>
+<rect x="35" y="13" width="26" height="48" rx="7" fill="#183B4B"/>
+<rect x="38" y="16" width="20" height="42" rx="4" fill="#E6F6FF"/>
+<rect x="43" y="51" width="10" height="3" rx="1.5" fill="#183B4B"/>
+</svg>

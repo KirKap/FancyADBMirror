@@ -1,0 +1,19 @@
+{
+  "ScrcpyMode": "run",
+  "Devices": [
+    {
+      "Serial": "QAUNKNOWN001",
+      "State": "device",
+      "Model": "Qa_Unknown",
+      "BatteryLevel": 33,
+      "BatteryStatus": 3,
+      "Props": {
+        "ro.product.marketname": "Qa Unknown Phone",
+        "ro.product.model": "QA-000",
+        "ro.product.brand": "QA",
+        "ro.product.manufacturer": "QA",
+        "ro.product.name": "qa_unknown"
+      }
+    }
+  ]
+}

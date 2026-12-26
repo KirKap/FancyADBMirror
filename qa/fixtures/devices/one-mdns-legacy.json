@@ -1,0 +1,19 @@
+{
+  "ScrcpyMode": "run",
+  "Devices": [
+    {
+      "Serial": "adb-QA5678._adb._tcp",
+      "State": "device",
+      "Model": "Pixel_8",
+      "BatteryLevel": 71,
+      "BatteryStatus": 2,
+      "Props": {
+        "ro.product.marketname": "Pixel 8",
+        "ro.product.model": "Pixel 8",
+        "ro.product.brand": "Google",
+        "ro.product.manufacturer": "Google",
+        "ro.product.name": "husky"
+      }
+    }
+  ]
+}

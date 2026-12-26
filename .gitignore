@@ -1,0 +1,30 @@
+# Локальная готовая сборка, её настройки и данные пользователя
+/release/
+
+# Скачанный SDK, кэши и результаты упаковки
+/packaging/.tools/
+/packaging/.cache/
+/packaging/.work/
+/packaging/verify/
+/packaging/dist/
+
+# Временные файлы тестов
+/qa/.work/
+
+# Сборочные артефакты .NET
+bin/
+obj/
+
+# Настройки приложения (создаются при запуске)
+settings.json
+
+# Локальные файлы IDE и ОС
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+
+# Кэш Python-скрипта рендера
+media/render/__pycache__/

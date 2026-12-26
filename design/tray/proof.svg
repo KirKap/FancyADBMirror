@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="472" viewBox="0 0 800 472">
+<title>FancyADBMirror — проверка значка в трее / Tray icon review</title>
+<defs>
+<g id="s16" fill="none"><rect x=".5" y="1.5" width="6" height="11" rx="1.25"/><rect x="9.5" y="3.5" width="6" height="11" rx="1.25"/><path d="M2 3.5h3M11 12.5h3"/></g>
+<g id="s20" fill="none"><rect x="1.5" y="1.5" width="7" height="14" rx="1.5"/><rect x="11.5" y="4.5" width="7" height="14" rx="1.5"/><path d="M3 4.5h4M13 15.5h4"/></g>
+<g id="s24" fill="none" stroke-width="1.5"><rect x="1.75" y="1.75" width="8.5" height="16.5" rx="2"/><rect x="13.75" y="5.75" width="8.5" height="16.5" rx="2"/><path d="M4 5.75h4M16 18.25h4"/></g>
+<g id="s32" fill="none" stroke-width="2"><rect x="1" y="3" width="12" height="22" rx="2.5"/><rect x="19" y="7" width="12" height="22" rx="2.5"/><path d="M4 7h6M22 25h6"/></g>
+<g id="row"><use xlink:href="#s16" x="0" y="8"/><use xlink:href="#s20" x="86" y="6"/><use xlink:href="#s24" x="172" y="4"/><use xlink:href="#s32" x="256"/></g>
+<g id="panels"><rect width="88" height="38"/><rect x="96" width="88" height="38"/><rect x="192" width="88" height="38"/><rect x="288" width="88" height="38"/></g>
+<g id="marks"><use xlink:href="#s16" x="36" y="11"/><use xlink:href="#s20" x="130" y="9"/><use xlink:href="#s24" x="224" y="7"/><use xlink:href="#s32" x="316" y="3"/></g>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="12" height="12"><path d="M0 12V0H12" stroke="#8a8a8a" stroke-width="1" opacity=".5" fill="none"/></pattern>
+</defs>
+<rect width="800" height="472" fill="#dde3e4"/>
+<g font-family="Segoe UI" fill="#172628" text-anchor="middle">
+<text x="400" y="30" font-size="17" font-weight="600">FancyADBMirror   /   1:1   /   88 × 38 px</text>
+<g font-size="13"><text x="60" y="62">16 px</text><text x="156" y="62">20 px</text><text x="252" y="62">24 px</text><text x="348" y="62">32 px</text>
+<text x="452" y="62">16 px</text><text x="548" y="62">20 px</text><text x="644" y="62">24 px</text><text x="740" y="62">32 px</text></g>
+<text x="400" y="148" font-size="15" font-weight="600">16 × 16 px   /   12×</text>
+<text x="204" y="395" font-size="13">#FFFFFF   /   #2B2B2B</text><text x="596" y="395" font-size="13">#202020   /   #F3F3F3</text>
+</g>
+<use xlink:href="#panels" x="16" y="74" fill="#2b2b2b"/><use xlink:href="#marks" x="16" y="74" stroke="#fff"/>
+<use xlink:href="#panels" x="408" y="74" fill="#f3f3f3"/><use xlink:href="#marks" x="408" y="74" stroke="#202020"/>
+<rect width="376" height="212" x="16" y="160" fill="#2b2b2b"/><rect width="376" height="212" x="408" y="160" fill="#f3f3f3"/>
+<g transform="translate(108 170)"><use xlink:href="#s16" transform="scale(12)" stroke="#fff"/><rect width="192" height="192" fill="url(#grid)"/></g>
+<g transform="translate(500 170)"><use xlink:href="#s16" transform="scale(12)" stroke="#202020"/><rect width="192" height="192" fill="url(#grid)"/></g>
+<text x="400" y="438" font-family="Segoe UI" font-size="14" text-anchor="middle" fill="#34484a">100%   /   125%   /   150%   /   200%</text>
+</svg>
