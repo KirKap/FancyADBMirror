@@ -12,7 +12,7 @@
 | `verify-release.ps1` | Распаковка ZIP в путь с пробелами и кириллицей, проверка комплектности `release\`, изолированный запуск обеих копий exe, проверка отсутствия побочных эффектов. |
 | `assets/README.txt` | Инструкция RU/EN по запуску, подключению и выбору устройства, командной строке Android (история, сохранённые команды), геометрии окон, зависимостям, автоустановке ADB/scrcpy и автозапуску; кладётся в архив и в `release\`. |
 | `assets/THIRD-PARTY-NOTICES.txt` | Уведомление о лицензии .NET Runtime (MIT). |
-| `bootstrap/dotnet-install.ps1` | Официальный скрипт установки закреплённого .NET SDK (8.0.428). |
+| `bootstrap/dotnet-install.ps1` | Официальный скрипт установки закреплённого .NET SDK (10.0.405). |
 | `dist/` | Готовый архив `FancyADBMirror-<версия>-win-x64-portable.zip` и его `.sha256`. |
 | `../release/` | Готовая распакованная программа: `FancyADBMirror.exe`, `README.txt`, `BUILD-INFO.txt`, `THIRD-PARTY-NOTICES.txt` в корне папки. Обновляется сборкой автоматически. |
 | `.tools/`, `.cache/`, `.work/`, `verify/` | Рабочие каталоги (SDK, NuGet-кэш, staging, логи, распаковка); в архив не входят. |
@@ -20,7 +20,7 @@
 ## Требования к машине сборки
 
 - Windows x64, PowerShell 7 (`pwsh`) или Windows PowerShell 5.1+.
-- Сеть при первом запуске: скачиваются .NET SDK 8.0.428 и runtime packs для
+- Сеть при первом запуске: скачиваются .NET SDK 10.0.405 и runtime packs .NET 10 для
   self-contained публикации. Повторные сборки используют `packaging/.tools` и
   `packaging/.cache`. Системный .NET SDK и профиль пользователя не используются.
 
@@ -30,20 +30,20 @@
 pwsh -NoProfile -File packaging\build-release.ps1
 ```
 
-Параметры: `-SdkVersion 8.0.428` (закреплённая версия SDK), `-SkipCoreTests`,
+Параметры: `-SdkVersion 10.0.405` (закреплённая версия SDK), `-SkipCoreTests`,
 `-SourceRoot <путь>` (для диагностики; по умолчанию корень репозитория),
 `-ReleaseDir <путь>` (по умолчанию `<корень репозитория>\release`).
 
 Шаги:
 
-1. Проверяет/устанавливает .NET SDK 8.0.428 в `packaging/.tools/dotnet`.
+1. Проверяет/устанавливает .NET SDK 10.0.405 в `packaging/.tools/dotnet`.
 2. Копирует `src/` и `tests/` в `packaging/.work/stage`, исключая `bin`, `obj`,
    `.vs`, `data`, `node_modules`, `*.user`, `*.suo`.
 3. Запускает `tests/FancyADBMirror.Core.Tests` из изолированной копии
    (без `-SkipCoreTests`).
 4. Публикует `src/FancyADBMirror.App/FancyADBMirror.App.csproj`:
    `Release`, `win-x64`, `--self-contained true`, `PublishSingleFile=true`,
-   `IncludeNativeLibrariesForSelfExtract=true`, `EnableCompressionInSingleFile=true`,
+   `IncludeNativeLibrariesForSelfExtract=true`, `EnableCompressionInSingleFile=false`,
    `DebugType=None`, `Deterministic=true`, `ContinuousIntegrationBuild=true`,
    `PathMap` на staging-каталог, отключённые build-серверы и NuGet audit.
    Окружение: `DOTNET_ROOT`, `DOTNET_CLI_HOME`, `NUGET_PACKAGES`,
@@ -121,7 +121,21 @@ pwsh -NoProfile -File packaging\verify-release.ps1
 - Результат дублируется в `packaging/verify/verify-result.txt`; код возврата 0 —
   PASS.
 
-## Финальные артефакты 1.1.1
+## Локальная сборка 1.1.2-net10.1
+Проект переведён на .NET 10 LTS: все проекты (`src`, `tests`, `qa`, `media`) нацелены на `net10.0`/`net10.0-windows`, закреплённый SDK — 10.0.405. Поведение и интерфейс не менялись.
+- `dist/FancyADBMirror-1.1.2-net10.1-win-x64-portable.zip` — 66 648 297 байт, SHA-256 `de35ee6bd6ca6481fde60b0e173b4ed8bc9bc1ae63d1f4f74fc80dbd4dc294c4` (рядом `.sha256`).
+- `release/FancyADBMirror.exe` и `FancyADBMirror/FancyADBMirror.exe` в ZIP — 156 993 166 байт, SHA-256 `f68caafeacd2171a263aef00751172a416df0dc38a175c7f9c9e2acdad5d5978`.
+- `release/README.txt` — 17 670 байт, SHA-256 `882393aec0bb54fbd9cc1c4ba950b5ba56321b203cdc79e269861a2e55f372bf`; `release/THIRD-PARTY-NOTICES.txt` — 1 339 байт, SHA-256 `c6eeb8555fe0f7016c4e492b96b1284f20a8caab65a8e0efe8ac7d1590f0b30f`; `release/BUILD-INFO.txt` — 406 байт, SHA-256 `409b582cc888e49a4e5784e2badf288bd2c17a7945ac1413ab9ec8abacde52b0`.
+- `verify-release.ps1` — PASS: проверены ZIP, `BUILD-INFO.txt`, SHA-256 и запуск обеих копий (из ZIP и `release\`), настройки и автозапуск не изменены. Для запуска копии из ZIP значение автозапуска временно снималось и затем восстановлено без изменений.
+[Подробный отчёт](../docs/RELEASE_NOTES_1.1.2-net10.1.md).
+
+## Предыдущая локальная сборка 1.1.2-perf.1
+
+Внутреннее сжатие EXE отключено для ускорения загрузки сборок .NET. Упаковка ZIP остаётся `Optimal`. Основная папка — `release\`. Временный каталог `release\perf\` больше не используется. Для обычной пересборки запускайте `build-release.ps1` без параметра `-ReleaseDir`.
+
+[Состав архива, контрольные суммы, результаты проверок и порядок переноса](../docs/RELEASE_NOTES_1.1.2-perf.1.md).
+
+## Архивные сведения о сборке 1.1.1
 
 - `dist/FancyADBMirror-1.1.1-win-x64-portable.zip` — 61 196 071 байт, SHA-256 `ecb6c90617ad2a17b45f51c89b7c0f86c35989b3b2d0f8b79f5f8debb4454980` (рядом `.sha256`).
 - `release/FancyADBMirror.exe` и `FancyADBMirror/FancyADBMirror.exe` в ZIP — 66 581 244 байта, SHA-256 `4268864bea60a77820fdeaa09e8cd29277e416a6b6a449b3b5da8c4aea87e5c2`.

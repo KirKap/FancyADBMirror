@@ -3,17 +3,17 @@
 [![Release](https://img.shields.io/github/v/release/KirKap/FancyADBMirror?label=release)](https://github.com/KirKap/FancyADBMirror/releases/latest)
 [![License: KirKap No-Anthropic 1.0](https://img.shields.io/badge/license-KirKap%20No--Anthropic%201.0-red.svg)](LICENSE)
 ![Windows x64](https://img.shields.io/badge/platform-Windows%20x64-0078D6.svg)
-![.NET 8](https://img.shields.io/badge/.NET-8-512BD4.svg)
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)
 [![Build](https://github.com/KirKap/FancyADBMirror/actions/workflows/build.yml/badge.svg)](https://github.com/KirKap/FancyADBMirror/actions/workflows/build.yml)
 
 Windows-приложение для показа и управления экраном одного Android-телефона через ADB и [scrcpy](https://github.com/Genymobile/scrcpy). Показ экрана можно включить со звуком телефона (Android 11 и новее) или без него. Интерфейс на русском и английском языках, светлая, тёмная и системная темы, работа из области уведомлений, подключение по USB или Wi‑Fi, автоматическая установка недостающих инструментов и автозапуск при входе в Windows.
 
 ## Скачать
 
-Готовый архив [FancyADBMirror-1.1.0-win-x64-portable.zip](https://github.com/KirKap/FancyADBMirror/releases/latest/download/FancyADBMirror-1.1.0-win-x64-portable.zip) — в разделе [Releases](https://github.com/KirKap/FancyADBMirror/releases/latest); там же контрольная сумма `.sha256`. Демонстрационный ролик `FancyADBMirror.mp4` доступен в релизе v1.0.0. Распакуйте архив в любую папку и запустите `FancyADBMirror.exe`: установка и .NET не нужны, это самодостаточный exe для Windows 10/11 x64 со средой выполнения .NET 8 внутри.
+Готовый архив [FancyADBMirror-1.1.2-net10.1-win-x64-portable.zip](https://github.com/KirKap/FancyADBMirror/releases/latest/download/FancyADBMirror-1.1.2-net10.1-win-x64-portable.zip) — в разделе [Releases](https://github.com/KirKap/FancyADBMirror/releases/latest); там же контрольная сумма `.sha256`. Демонстрационный ролик `FancyADBMirror.mp4` доступен в релизе v1.0.0. Распакуйте архив в любую папку и запустите `FancyADBMirror.exe`: установка и .NET не нужны, это самодостаточный exe для Windows 10/11 x64 со средой выполнения .NET 10 внутри.
 
 - **Зависимости:** ADB (`adb.exe`) и scrcpy (`scrcpy.exe`) — отдельные сторонние программы, в комплект не входят. Если их нет, нажмите «Установить автоматически» в настройках (или в главном окне): после подтверждения приложение скачает официальные platform-tools с dl.google.com и scrcpy Windows x64 из официального релиза Genymobile/scrcpy на GitHub в `%LOCALAPPDATA%\FancyADBMirror\tools` (нужен интернет; без прав администратора; системный `PATH` не меняется). Вручную инструменты можно положить рядом с exe (`tools\`, `platform-tools\`, `scrcpy\`), указать в настройках или добавить в `PATH`.
-- **Локальная сборка релиза:** `pwsh -NoProfile -File packaging\build-release.ps1` — пересоберёт `packaging\dist\FancyADBMirror-1.1.0-win-x64-portable.zip` и автоматически обновит в локальной папке `release\` (в репозиторий не входит) только управляемые файлы (`FancyADBMirror.exe`, `README.txt`, `BUILD-INFO.txt`, `THIRD-PARTY-NOTICES.txt`). Пользовательские файлы в `release\` (`data\settings.json`, `data\`, `tools\`, `adb.exe`, `scrcpy.exe` и любые другие) сохраняются. Проверка: `pwsh -NoProfile -File packaging\verify-release.ps1`.
+- **Локальная сборка:** [1.1.2-net10.1](docs/RELEASE_NOTES_1.1.2-net10.1.md). Основной файл — `release\FancyADBMirror.exe`. Команда `pwsh -NoProfile -File packaging\build-release.ps1` обновляет EXE, `README.txt`, `BUILD-INFO.txt` и `THIRD-PARTY-NOTICES.txt`, сохраняя `data\`, `tools\` и остальные пользовательские файлы. Проверка: `pwsh -NoProfile -File packaging\verify-release.ps1`.
 
 ## Видео
 
@@ -54,7 +54,7 @@ https://github.com/user-attachments/assets/95fa18ea-e0eb-4427-a10f-06c589e5b53a
 ## Требования
 
 - Windows 10/11 x64.
-- .NET 8 SDK — для сборки из исходников; готовый ZIP из Releases и `release\FancyADBMirror.exe` самодостаточны (self-contained, .NET 8 внутри), установка .NET для них не требуется.
+- .NET 10 SDK (закреплён 10.0.405) — для сборки из исходников; готовый ZIP из Releases и `release\FancyADBMirror.exe` самодостаточны (self-contained, .NET 10 внутри), установка .NET для них не требуется.
 - `adb.exe` и `scrcpy.exe` — устанавливаются автоматически из приложения в `%LOCALAPPDATA%\FancyADBMirror\tools` либо указываются вручную; в поставку не входят.
 - Доступ в интернет — только для автоматической установки инструментов. Обычная работа с уже установленными инструментами сеть не требует.
 - Для Wi‑Fi: телефон и компьютер в одной сети, на телефоне включена беспроводная отладка.
@@ -63,10 +63,10 @@ https://github.com/user-attachments/assets/95fa18ea-e0eb-4427-a10f-06c589e5b53a
 
 ```powershell
 dotnet build src\FancyADBMirror.App\FancyADBMirror.App.csproj -c Release
-.\src\FancyADBMirror.App\bin\Release\net8.0-windows\FancyADBMirror.exe
+.\src\FancyADBMirror.App\bin\Release\net10.0-windows\FancyADBMirror.exe
 ```
 
-Готовая переносимая сборка (self-contained single-file ZIP `packaging\dist\FancyADBMirror-1.1.0-win-x64-portable.zip` и распакованный комплект `release\`) формируется скриптом `packaging\build-release.ps1`; пользовательские файлы в `release\` при обновлении сохраняются. Папки `packaging\dist\` и `release\` в репозиторий не входят: готовый ZIP прикладывается к GitHub Releases. Скрипт использует закреплённый .NET SDK 8.0.428 из `packaging\.tools` и изолированную копию исходников; подробности — в [packaging/README.md](packaging/README.md).
+Скрипт `packaging\build-release.ps1` формирует `packaging\dist\FancyADBMirror-<версия>-win-x64-portable.zip` и распакованный комплект `release\`. Версия берётся из `FancyADBMirror.App.csproj`. Обе папки исключены из Git. Сборка использует закреплённый .NET SDK 10.0.405 и изолированную копию исходников; подробности — в [packaging/README.md](packaging/README.md).
 
 ### Поиск adb и scrcpy
 
@@ -217,16 +217,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\make-icon.ps1
 - `scripts\verify-theme.ps1` — вспомогательная внеэкранная проверка поля выбора темы и меню темы.
 - Снимки меню трея при 100 % и увеличенном масштабе находятся в `docs\screenshots\`.
 
-## Контрольные суммы сборки 1.1.1
+## Контрольные суммы локальной сборки 1.1.2-net10.1
 
-- `FancyADBMirror-1.1.1-win-x64-portable.zip` (ассет релиза v1.1.1): 61 196 071 байт, SHA-256 `ecb6c90617ad2a17b45f51c89b7c0f86c35989b3b2d0f8b79f5f8debb4454980` (рядом `.sha256`).
-- `FancyADBMirror.exe` внутри ZIP (и в локальной папке `release\`): 66 581 244 байта, SHA-256 `4268864bea60a77820fdeaa09e8cd29277e416a6b6a449b3b5da8c4aea87e5c2`.
-- `README.txt` в архиве и `release\`: 17 666 байт, SHA-256 `0e59fb14b2597a79c9b7fe5dfb85e41a12c41bc321b32a081d04586ce763dcf7`.
+- `FancyADBMirror-1.1.2-net10.1-win-x64-portable.zip`: 66 648 297 байт, SHA-256 `de35ee6bd6ca6481fde60b0e173b4ed8bc9bc1ae63d1f4f74fc80dbd4dc294c4`.
+- `FancyADBMirror.exe` внутри ZIP и в `release\`: 156 993 166 байт, SHA-256 `f68caafeacd2171a263aef00751172a416df0dc38a175c7f9c9e2acdad5d5978`.
+- `README.txt` в архиве и `release\`: 17 670 байт, SHA-256 `882393aec0bb54fbd9cc1c4ba950b5ba56321b203cdc79e269861a2e55f372bf`.
+- `THIRD-PARTY-NOTICES.txt` в архиве и `release\`: 1 339 байт, SHA-256 `c6eeb8555fe0f7016c4e492b96b1284f20a8caab65a8e0efe8ac7d1590f0b30f`.
 - `media\FancyADBMirror.mp4` (релиз v1.0.0): 7 053 845 байт, SHA-256 `e1af12af5b9115a9b1f3a7552eeff9f1fb047b7b7739d917fd59b95049d120f9`; 02:06, 1920 × 1080, H.264 High 4.2, 60/1 fps CFR, 7560 кадров, без звука; снято на EXE `55c32100…5621` версии 1.0.0.
 - `release\data\settings.json` — пользовательские настройки локальной сборки, в репозиторий и релиз не входят; при обновлении `release\` сохраняются.
 
 ## Документация
 
+- [1.1.2-net10.1](docs/RELEASE_NOTES_1.1.2-net10.1.md) — перевод проекта на .NET 10 LTS, сборка portable-релиза и проверки.
+- [1.1.2-perf.1](docs/RELEASE_NOTES_1.1.2-perf.1.md) — оптимизация запуска, замеры памяти, перенос настроек и проверка основной копии.
 - [packaging/README.md](packaging/README.md) — сценарий сборки, изоляция, проверка архива и `release\`, ограничения.
 - [DESIGN.md](DESIGN.md) — исходные макеты и требования к интерфейсу.
 - [docs/RELEASE_NOTES_1.1.0.md](docs/RELEASE_NOTES_1.1.0.md) — описание релиза 1.1.0: переключатель звука, проверки и контрольные суммы.

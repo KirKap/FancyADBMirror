@@ -26,11 +26,9 @@ public sealed class SingleInstanceGuard : IDisposable
     {
         while (!_cts.IsCancellationRequested)
         {
-            bool signaled;
-            try { signaled = _activate.WaitOne(500); }
+            try { _activate.WaitOne(); }
             catch (Exception ex) when (ex is ObjectDisposedException or AbandonedMutexException) { break; }
             if (_cts.IsCancellationRequested) break;
-            if (!signaled) continue;
             try { Activated?.Invoke(); } catch { }
         }
     }

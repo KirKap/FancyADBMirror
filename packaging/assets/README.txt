@@ -6,7 +6,7 @@ RU
 
 Запуск
 1. Полностью распакуйте архив в любую папку (пробелы и кириллица в пути допустимы).
-2. Запустите FancyADBMirror.exe. Установка не требуется; .NET 8 (Windows Desktop,
+2. Запустите FancyADBMirror.exe. Установка не требуется; .NET 10 (Windows Desktop,
    self-contained) уже включён в exe. Нужна Windows 10/11 x64.
 3. Настройки: приложение сначала читает data\settings.json рядом с
    FancyADBMirror.exe, иначе %LOCALAPPDATA%\FancyADBMirror\settings.json. Файл
@@ -103,7 +103,7 @@ HKCU\Software\Microsoft\Windows\CurrentVersion\Run, значение FancyADBMir
 скрытие в трей) настраивается отдельно.
 
 Состав архива
-FancyADBMirror.exe — приложение (одним файлом, .NET 8 внутри);
+FancyADBMirror.exe — приложение (одним файлом, .NET 10 внутри);
 README.txt — эта инструкция;
 BUILD-INFO.txt — версия, SHA-256 FancyADBMirror.exe и параметры сборки;
 THIRD-PARTY-NOTICES.txt — лицензия .NET Runtime (MIT).
@@ -120,7 +120,7 @@ EN
 
 Running
 1. Extract the whole archive to any folder (spaces and Cyrillic in the path are fine).
-2. Run FancyADBMirror.exe. No installer is needed; the .NET 8 Windows Desktop
+2. Run FancyADBMirror.exe. No installer is needed; the .NET 10 Windows Desktop
    runtime is bundled (self-contained). Requires Windows 10/11 x64.
 3. Settings: the app reads data\settings.json next to FancyADBMirror.exe first,
    otherwise %LOCALAPPDATA%\FancyADBMirror\settings.json. The settings file is
@@ -214,7 +214,7 @@ option removes only this value. The window close button action (exit or hide to
 tray) is configured separately.
 
 Archive contents
-FancyADBMirror.exe — the application (single file, .NET 8 bundled);
+FancyADBMirror.exe — the application (single file, .NET 10 bundled);
 README.txt — this guide;
 BUILD-INFO.txt — version, FancyADBMirror.exe SHA-256 and build options;
 THIRD-PARTY-NOTICES.txt — .NET Runtime license (MIT).

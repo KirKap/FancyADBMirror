@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'win-ui.ps1')
 Add-Type @"
 using System;
@@ -26,9 +26,9 @@ Start-Sleep -Milliseconds 400
 $sb = Join-Path $env:TEMP 'fadbm-tray-verify'
 Remove-Item $sb -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory $sb | Out-Null
-Copy-Item (Join-Path $PSScriptRoot '..\src\FancyADBMirror.App\bin\Release\net8.0-windows\*') $sb -Recurse
+Copy-Item (Join-Path $PSScriptRoot '..\src\FancyADBMirror.App\bin\Release\net10.0-windows\*') $sb -Recurse
 $fake = Join-Path $sb 'fake'; New-Item -ItemType Directory $fake | Out-Null
-$testOut = Join-Path $PSScriptRoot '..\tests\FancyADBMirror.Core.Tests\bin\Release\net8.0'
+$testOut = Join-Path $PSScriptRoot '..\tests\FancyADBMirror.Core.Tests\bin\Release\net10.0'
 Copy-Item (Join-Path $testOut '*') $fake -Recurse
 Copy-Item (Join-Path $testOut 'FancyADBMirror.Core.Tests.exe') (Join-Path $fake 'adb.exe')
 Copy-Item (Join-Path $testOut 'FancyADBMirror.Core.Tests.exe') (Join-Path $fake 'scrcpy.exe')

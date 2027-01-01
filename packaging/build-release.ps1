@@ -3,7 +3,7 @@
     Reproducible portable release build of FancyADBMirror for Windows x64.
 
 .DESCRIPTION
-    1. Bootstraps the pinned .NET 8 SDK into packaging\.tools\dotnet (no system-wide install).
+    1. Bootstraps the pinned .NET 10 SDK into packaging\.tools\dotnet (no system-wide install).
     2. Copies src\ and tests\ into packaging\.work\stage, excluding bin\obj\data,
        so the developer's source tree is never written to.
     3. Runs the Core test suite (tests\FancyADBMirror.Core.Tests) from the isolated copy
@@ -30,7 +30,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$SdkVersion = '8.0.428',
+    [string]$SdkVersion = '10.0.405',
     [string]$SourceRoot = '',
     [string]$ReleaseDir = '',
     [switch]$SkipCoreTests
@@ -248,7 +248,7 @@ try {
         '-o', $PublishDir,
         '-p:PublishSingleFile=true',
         '-p:IncludeNativeLibrariesForSelfExtract=true',
-        '-p:EnableCompressionInSingleFile=true',
+        '-p:EnableCompressionInSingleFile=false',
         '-p:DebugType=None',
         '-p:DebugSymbols=false',
         '-p:Deterministic=true',
@@ -314,8 +314,8 @@ try {
     $buildInfo = @(
         "$Product $version - portable build for Windows x64",
         "RuntimeIdentifier: win-x64",
-        "SelfContained: true (bundled .NET 8 runtime, no installation required)",
-        "PublishSingleFile: true (IncludeNativeLibrariesForSelfExtract=true, EnableCompressionInSingleFile=true)",
+        "SelfContained: true (bundled .NET 10 runtime, no installation required)",
+        "PublishSingleFile: true (IncludeNativeLibrariesForSelfExtract=true, EnableCompressionInSingleFile=false)",
         "Configuration: Release",
         "DotNetSdk: $SdkVersion",
         "$ExeName SHA256: $exeSha"

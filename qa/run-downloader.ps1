@@ -41,7 +41,7 @@ function Get-DotnetWithSdk {
     if ($env:QA_DOTNET) { $candidates.Add($env:QA_DOTNET) }
     $cmd = Get-Command dotnet.exe -ErrorAction SilentlyContinue
     if ($cmd) { $candidates.Add($cmd.Source) }
-    if ($env:LOCALAPPDATA) { $candidates.Add((Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet8-sdk\dotnet.exe')) }
+    if ($env:LOCALAPPDATA) { $candidates.Add((Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet10-sdk\dotnet.exe')) }
     $candidates.Add((Join-Path $SourceRoot 'packaging\.tools\dotnet\dotnet.exe'))
     if ($env:USERPROFILE) { $candidates.Add((Join-Path $env:USERPROFILE '.dotnet\dotnet.exe')) }
     $candidates.Add('C:\Program Files\dotnet\dotnet.exe')
@@ -59,7 +59,7 @@ function Get-DotnetWithSdk {
         $ErrorActionPreference = $oldEap
         if ($code -eq 0 -and $sdks) { return $full }
     }
-    throw 'No .NET SDK found. Set QA_DOTNET to a dotnet.exe that has an installed SDK (8.0.x).'
+    throw 'No .NET SDK found. Set QA_DOTNET to a dotnet.exe that has an installed SDK (10.0.x).'
 }
 
 function Invoke-DotnetBuild([string]$Project, [string]$LogName) {
@@ -124,8 +124,8 @@ if ($dlRes.Code -ne 0) {
 }
 
 if (-not $failed) {
-    $fakeBin = Join-Path $snapSrc 'FakeTool\bin\Release\net8.0'
-    $dll = Join-Path $snapSrc 'Downloader\bin\Release\net8.0\FancyADBMirror.Qa.Downloader.dll'
+    $fakeBin = Join-Path $snapSrc 'FakeTool\bin\Release\net10.0'
+    $dll = Join-Path $snapSrc 'Downloader\bin\Release\net10.0\FancyADBMirror.Qa.Downloader.dll'
     if (-not (Test-Path -LiteralPath $fakeBin) -or -not (Test-Path -LiteralPath $dll)) {
         Write-Host 'DOWNLOADER_RUN: FAIL (build outputs missing)'
         $failed = $true

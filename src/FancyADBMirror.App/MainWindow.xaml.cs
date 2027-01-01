@@ -156,7 +156,8 @@ public partial class MainWindow : Window
     public void ShowAndActivate()
     {
         if (_closed) return;
-        if (!IsVisible)
+        var wasHidden = !IsVisible;
+        if (wasHidden)
         {
             if (_hiddenToTray && _hiddenPlacement is { } placement)
             {
@@ -181,6 +182,8 @@ public partial class MainWindow : Window
         Activate();
         WindowHelper.ForceForeground(this);
         ActivateOpenDialog();
+        if (wasHidden && _mode == MainMode.Idle && ToolsReady)
+            _ = RefreshAsync(manual: false);
     }
 
     private void ActivateOpenDialog()
@@ -345,7 +348,6 @@ public partial class MainWindow : Window
             if (_closed) return;
             await RefreshAsync(manual: false);
             if (_closed) return;
-            UpdateUi();
             StartPolling();
             StartBatteryLoop();
         }
@@ -374,14 +376,18 @@ public partial class MainWindow : Window
 
     private async void StartPolling()
     {
+        var skipped = 0;
         try
         {
             while (!_lifetime.IsCancellationRequested && !_closed)
             {
                 await Task.Delay(1100, _lifetime.Token);
                 if (_closed) break;
-                if (_disconnecting || _mode is MainMode.Launching or MainMode.Stopping) continue;
-                await RefreshAsync(manual: false);
+                if (!ToolsReady || _disconnecting || _mode is MainMode.Launching or MainMode.Stopping) continue;
+                // В трее без трансляции запускаем adb только на каждом пятом такте.
+                if (!IsVisible && _mode == MainMode.Idle && ++skipped < 5) continue;
+                skipped = 0;
+                await RefreshAsync(manual: false, periodic: true);
             }
         }
         catch (OperationCanceledException) { }
@@ -433,14 +439,21 @@ public partial class MainWindow : Window
     private async Task ReloadToolsAsync()
     {
         var appDir = AppContext.BaseDirectory;
-        _adbInfo = await ToolLocator.ResolveAsync(ToolKind.Adb, _settings.AdbPath, appDir);
-        _scrcpyInfo = await ToolLocator.ResolveAsync(ToolKind.Scrcpy, _settings.ScrcpyPath, appDir);
+        var adbPath = _settings.AdbPath;
+        var scrcpyPath = _settings.ScrcpyPath;
+        var ct = _lifetime.Token;
+        var tools = await Task.WhenAll(
+            Task.Run(() => ToolLocator.ResolveAsync(ToolKind.Adb, adbPath, appDir, ct: ct)),
+            Task.Run(() => ToolLocator.ResolveAsync(ToolKind.Scrcpy, scrcpyPath, appDir, ct: ct)));
+        if (_closed) return;
+        _adbInfo = tools[0];
+        _scrcpyInfo = tools[1];
         _adb = _adbInfo.NotFound
             ? null
             : new AdbClient(_adbInfo.Path!) { ListTimeout = TimeSpan.FromSeconds(4) };
     }
 
-    private async Task RefreshAsync(bool manual)
+    private async Task RefreshAsync(bool manual, bool periodic = false)
     {
         if (_closed) return;
         if (_refreshing)
@@ -449,6 +462,7 @@ public partial class MainWindow : Window
             return;
         }
         _refreshing = true;
+        var updateUi = true;
         try
         {
             do
@@ -484,6 +498,16 @@ public partial class MainWindow : Window
                 _listErrorKind = AdbListError.None;
                 _listErrorDetail = null;
 
+                if (periodic && !_refreshAgain && _wifiWindow is null &&
+                    _view is ViewKind.Empty or ViewKind.Locked or ViewKind.Conflict &&
+                    _activeSerial == _active?.Serial && (_active is null || _devices.Contains(_active)) &&
+                    _devices.SequenceEqual(q.Devices))
+                {
+                    updateUi = false;
+                    break;
+                }
+                periodic = false;
+
                 if (_mode == MainMode.Running)
                 {
                     var cur = _activeSerial is null ? null : q.Devices.FirstOrDefault(d => d.Serial == _activeSerial);
@@ -506,7 +530,7 @@ public partial class MainWindow : Window
         finally
         {
             _refreshing = false;
-            if (!_closed) UpdateUi();
+            if (!_closed && updateUi) UpdateUi();
         }
     }
 
